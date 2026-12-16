@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T17:00:02.7918633+03:00",
+  "title": "Design System: KimTech Portfolio",
+  "extensions": {
+    "shadows": [
+      {
+        "name": "code-preview",
+        "value": "0 30px 80px rgba(0, 0, 0, 0.48), 12px 20px 70px rgba(16, 185, 129, 0.075)",
+        "purpose": "Separate the illustrative code preview from the hero canvas."
+      },
+      {
+        "name": "card-hover",
+        "value": "0 14px 32px rgba(0, 0, 0, 0.2)",
+        "purpose": "Give interactive cards a restrained lift on hover."
+      }
+    ],
+    "motion": [
+      {
+        "name": "interface-transition",
+        "value": "180ms ease",
+        "purpose": "Animate button and link state changes without delaying feedback."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Remove nonessential movement for visitors who request reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide-tablet",
+        "value": "1080px"
+      },
+      {
+        "name": "mobile-navigation",
+        "value": "820px"
+      },
+      {
+        "name": "mobile",
+        "value": "640px"
+      },
+      {
+        "name": "compact-mobile",
+        "value": "380px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-visibility action for starting a project conversation.",
+      "html": "<button class=\"ds-button-primary\">Get started</button>",
+      "css": ".ds-button-primary { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 0 19px; border: 1px solid transparent; border-radius: 10px; background: var(--gradient); color: #05110e; font: 650 13px/1.2 var(--font-body), Arial, sans-serif; cursor: pointer; transition: transform 180ms ease, box-shadow 180ms ease; box-shadow: 0 8px 26px rgba(16, 185, 129, 0.14); } .ds-button-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(34, 211, 238, 0.16); } .ds-button-primary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Quiet alternative for browsing projects or services.",
+      "html": "<button class=\"ds-button-secondary\">View projects</button>",
+      "css": ".ds-button-secondary { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 0 19px; border: 1px solid var(--line-strong); border-radius: 10px; background: rgba(255, 255, 255, 0.025); color: var(--ink-soft); font: 650 13px/1.2 var(--font-body), Arial, sans-serif; cursor: pointer; transition: transform 180ms ease, border-color 180ms ease, background 180ms ease; } .ds-button-secondary:hover { transform: translateY(-2px); border-color: rgba(69, 223, 178, 0.55); background: rgba(16, 185, 129, 0.075); } .ds-button-secondary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }"
+    },
+    {
+      "name": "Technology Chip",
+      "kind": "chip",
+      "refersTo": "chip-default",
+      "description": "Low-emphasis label for tools and implementation metadata.",
+      "html": "<span class=\"ds-chip\">TypeScript</span>",
+      "css": ".ds-chip { display: inline-flex; min-height: 25px; align-items: center; padding: 3px 8px; border: 1px solid #2a3732; border-radius: 6px; background: rgba(255, 255, 255, 0.025); color: #b5c1bb; font: 400 9px/1.35 var(--font-body), Arial, sans-serif; }"
+    },
+    {
+      "name": "Surface Card",
+      "kind": "card",
+      "refersTo": "surface-card",
+      "description": "Quiet, bordered surface for service and project content.",
+      "html": "<article class=\"ds-card\"><h3>Service detail</h3><p>Clear scope, practical outcomes.</p></article>",
+      "css": ".ds-card { padding: 19px 17px 18px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(155deg, rgba(255, 255, 255, 0.025), transparent 54%), var(--surface); color: var(--ink); transition: transform 200ms ease, border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease; } .ds-card:hover { transform: translateY(-3px); border-color: rgba(69, 223, 178, 0.34); background-color: var(--surface-raised); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.2); } .ds-card h3 { margin: 0 0 8px; font: 550 18px/1.25 var(--font-heading), Arial, sans-serif; } .ds-card p { margin: 0; color: var(--muted); font: 400 13px/1.6 var(--font-body), Arial, sans-serif; }"
+    },
+    {
+      "name": "Contact Field",
+      "kind": "input",
+      "refersTo": "contact-field",
+      "description": "Dark inset field with clear focus and readable text.",
+      "html": "<label class=\"ds-field\">Email<input type=\"email\" placeholder=\"you@example.com\" /></label>",
+      "css": ".ds-field { display: grid; gap: 7px; color: var(--ink-soft); font: 550 10px/1.4 var(--font-body), Arial, sans-serif; } .ds-field input { width: 100%; min-height: 45px; padding: 11px 12px; border: 1px solid #293530; border-radius: 8px; outline: 0; background: #0b100e; color: var(--ink); font: 400 12px/1.4 var(--font-body), Arial, sans-serif; transition: border-color 150ms ease, background-color 150ms ease; } .ds-field input::placeholder { color: #77847e; } .ds-field input:focus { border-color: rgba(69, 223, 178, 0.7); background: #0d1411; } .ds-field input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Growth Systems Console",
+    "overview": "KimTech translates the language of practical software into a personal, welcoming portfolio. A near-black workspace gives the content room to breathe; compact code details, precise borders, and restrained emerald-to-cyan signals suggest systems thinking without making the site feel like a developer dashboard.\n\nThe visual story moves from a clear promise to services, honest project evidence, working process, transparent starting points, and a direct invitation to collaborate. Dark surfaces and the technical preview are supporting material: Kim's work and the next step stay in the foreground.",
+    "keyCharacteristics": [
+      "High-contrast near-black foundation with layered green-tinted surfaces.",
+      "Emerald and cyan signal actions, progress, and interactive focus.",
+      "Space Grotesk brings character to headlines; Inter keeps longer copy practical.",
+      "Code and data styling appears only where it carries real meaning."
+    ],
+    "rules": [
+      {
+        "name": "The Accent Discipline Rule",
+        "body": "Emerald and cyan communicate action or state; amber remains specific to the popular-pricing marker.",
+        "section": "colors"
+      },
+      {
+        "name": "The Code-For-Meaning Rule",
+        "body": "Use monospace for code, data, and measured values—not as a general-purpose technology decoration.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do keep the opening promise and primary contact action visible immediately.",
+      "Do label illustrative interface material clearly and distinguish it from verified project work.",
+      "Do preserve the honest project empty state until real case studies are available.",
+      "Do keep focus states, responsive layouts, and reduced-motion behavior intact."
+    ],
+    "donts": [
+      "Don't invent client work, testimonials, or performance claims to fill portfolio space.",
+      "Don't use amber as a general-purpose accent or status color.",
+      "Don't apply monospace to ordinary copy or use gradients as decorative text treatment.",
+      "Don't add glow or blur effects that compete with the content."
+    ]
+  }
+}
