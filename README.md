@@ -51,6 +51,7 @@ entries are generated from the MDX content automatically.
 - Site identity, contact, and social links: `data/site.ts`
 - Technology list: `data/stack.ts`
 - Tailwind CSS v4 theme tokens: `src/app/globals.css` in the `@theme` block.
+- Self-hosted font definitions and fallback stacks: `src/lib/fonts.ts`.
 
 Set social URLs only when the profiles are ready to be public; empty values
 stay hidden. The contact email placeholder, final domain, portrait, CV,

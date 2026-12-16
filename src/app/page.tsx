@@ -96,7 +96,7 @@ export default async function HomePage() {
               Your next digital partner
             </p>
             <h1>
-              I build systems that <span>grow businesses.</span>
+              I build systems that <span className="hero-phrase">grow businesses.</span>
             </h1>
             <p className="hero-description">
               Websites, automations, blockchain integrations, and digital infrastructure
@@ -435,7 +435,10 @@ export default async function HomePage() {
           </div>
           <div className="about-copy">
             <p className="hero-eyebrow">A little about me</p>
-            <h2>Thoughtful engineering. Practical outcomes.</h2>
+            <h2>
+              Thoughtful engineering.{" "}
+              <em className="editorial-accent">Practical outcomes.</em>
+            </h2>
             <p>
               I’m Kim, a developer based in Nairobi. I work with businesses to shape
               useful digital products—from clear, dependable websites to automations and
