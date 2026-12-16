@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Logo } from "@/components/logo";
 
 export default function NotFound() {
   return (
     <section className="not-found-page">
       <div className="container not-found-content">
+        <Logo variant="mark-only" className="not-found-logo" />
         <span className="not-found-code">404</span>
         <h1>That page isn’t here.</h1>
         <p>The link may be out of date, or the page may have moved.</p>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, BriefcaseBusiness, CodeXml, MapPin } from "lucide-react";
 import { getWhatsAppUrl, site } from "@data/site";
+import { Logo } from "@/components/logo";
 
 const companyLinks = [
   { label: "About", href: "/about" },
@@ -26,10 +27,7 @@ export function SiteFooter() {
       <div className="footer-main">
         <div className="footer-brand-column">
           <Link className="brand" href="/" aria-label={`${site.name} home`}>
-            <span className="brand-mark" aria-hidden="true">
-              K<span>.</span>
-            </span>
-            <span>{site.name}</span>
+            <Logo />
           </Link>
           <p>Digital systems for people building what comes next.</p>
           <span className="location-note">

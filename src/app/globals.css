@@ -186,6 +186,79 @@ img {
   color: var(--cyan);
 }
 
+.brand .kimtech-logo {
+  display: block;
+  width: 148px;
+  height: 41px;
+  overflow: visible;
+}
+
+.kimtech-logo-mark polygon:not(.kimtech-logo-lower) {
+  fill: currentColor;
+}
+
+.kimtech-logo-wordmark {
+  font-family: var(--font-heading), "Space Grotesk", sans-serif;
+}
+
+.kimtech-logo-animated .kimtech-logo-stem {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: logo-stem-draw 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kimtech-logo-animated .kimtech-logo-upper {
+  animation: logo-arm-arrive 520ms 100ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kimtech-logo-animated .kimtech-logo-lower {
+  animation: logo-leg-arrive 560ms 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kimtech-logo:hover .kimtech-logo-lower {
+  transform: translate(-2px, -2px);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.not-found-logo {
+  width: 58px;
+  height: 56px;
+  margin-bottom: 20px;
+}
+
+@keyframes logo-stem-draw {
+  from {
+    transform: scaleY(0);
+    opacity: 0.3;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes logo-arm-arrive {
+  from {
+    transform: translate(10px, -9px);
+    opacity: 0;
+  }
+  to {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes logo-leg-arrive {
+  from {
+    transform: translate(10px, 11px);
+    opacity: 0;
+  }
+  to {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+}
+
 .desktop-nav {
   display: flex;
   height: 100%;
@@ -2212,6 +2285,20 @@ a.shortcut-card:hover {
   font-weight: 600;
   letter-spacing: -0.09em;
   line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kimtech-logo-animated .kimtech-logo-stem,
+  .kimtech-logo-animated .kimtech-logo-upper,
+  .kimtech-logo-animated .kimtech-logo-lower {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+
+  .kimtech-logo:hover .kimtech-logo-lower {
+    transform: none;
+  }
 }
 
 .not-found-content h1 {

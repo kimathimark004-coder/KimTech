@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { navigation, site } from "@data/site";
+import { Logo } from "@/components/logo";
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -19,10 +20,7 @@ export function SiteHeader() {
           aria-label={`${site.name} home`}
           onClick={() => setMenuOpen(false)}
         >
-          <span className="brand-mark" aria-hidden="true">
-            K<span>.</span>
-          </span>
-          <span>{site.name}</span>
+          <Logo animated />
         </Link>
 
         <nav className="desktop-nav" aria-label="Main navigation">
