@@ -3,6 +3,7 @@ import Script from "next/script";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { StructuredData } from "@/components/structured-data";
+import { brandColors } from "@/lib/brand";
 import { instrumentSerif, jetBrainsMono, outfit, plusJakartaSans } from "@/lib/fonts";
 import { site } from "@data/site";
 import "./globals.css";
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#080b0b",
+  themeColor: brandColors.page,
   colorScheme: "dark",
 };
 
@@ -56,7 +57,7 @@ export default function RootLayout({
           data-design-contract
           dangerouslySetInnerHTML={{
             __html:
-              "<!-- THESIS: A personal portfolio built around honest capability and verifiable work, not an agency façade or invented client grid. OWN-WORLD: Near-black canvas, compact code-window details, emerald-to-cyan actions, and amber reserved for popular pricing badges. STORY: Visitors understand what Kim builds, see real case studies when available, review transparent starting prices, and begin a scoped conversation. FIRST VIEWPORT: Sticky navigation above a two-column hero; headline, paired actions, and trust details on the left; an explicitly illustrative code preview on the right, with a quietly moving grid behind it. FORM: Persuade, following the user's supplied dark agency reference and section order while adapting it to a personal, proof-first brand; no synthetic portfolio entries or testimonials. -->",
+              "<!-- THESIS: A personal portfolio built around honest capability and verifiable work, not an agency façade or invented client grid. OWN-WORLD: Near-black canvas, compact code-window details, emerald-to-cyan actions and featured pricing borders, amber reserved for popular pricing badges, and one restrained hero glow over a fine grain texture. STORY: Visitors understand what Kim builds, see real case studies when available, review transparent starting prices, and begin a scoped conversation. FIRST VIEWPORT: Sticky navigation above a two-column hero; headline, paired actions, and trust details on the left; an explicitly illustrative code preview on the right. FORM: Persuade, following the user's supplied dark agency reference and section order while adapting it to a personal, proof-first brand; no synthetic portfolio entries or testimonials. -->",
           }}
         />
         <a className="skip-link" href="#main-content">

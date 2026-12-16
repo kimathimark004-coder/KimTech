@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
-import { ServiceIcon } from "@/components/service-icon";
 import { services } from "@data/services";
 
 export const metadata: Metadata = {
@@ -26,12 +25,8 @@ export default function ServicesPage() {
       <section className="section-block">
         <div className="container">
           <div className="service-detail-list">
-            {services.map((service, index) => (
+            {services.map((service) => (
               <article className="service-detail" id={service.icon} key={service.title}>
-                <div className="service-detail-number">0{index + 1}</div>
-                <div className="service-detail-icon">
-                  <ServiceIcon name={service.icon} />
-                </div>
                 <div className="service-detail-copy">
                   <h2>{service.title}</h2>
                   <p>{service.description}</p>

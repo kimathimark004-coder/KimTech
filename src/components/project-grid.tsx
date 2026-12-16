@@ -63,9 +63,6 @@ export function ProjectGrid({
   if (projects.length === 0) {
     return (
       <div className={`empty-projects${featuredOnly ? " empty-projects-home" : ""}`}>
-        <div className="empty-project-icon" aria-hidden="true">
-          <span>{`{ }`}</span>
-        </div>
         <div>
           <p className="empty-kicker">The portfolio is taking shape</p>
           <h3>

@@ -37,7 +37,7 @@ Visitors may be evaluating services, comparing project budgets, checking technic
 - Owner name: Kim.
 - Tagline: "I build systems that grow businesses."
 - Voice: clear, professional, practical, and trustworthy.
-- The visual brief specifies a near-black theme, emerald-to-cyan accents, Space Grotesk or Sora headings, and Inter body text. Amber/gold is reserved for "Most popular" labels.
+- The visual system uses a `#08090a` page, `#0e1012` and `#14171a` surfaces, warm-cream text, Outfit headlines, Plus Jakarta Sans body copy, Instrument Serif accents, and JetBrains Mono for code. Emerald-to-cyan is reserved for primary actions and featured pricing borders; amber is reserved for "Most popular" labels.
 - The supplied reference image is a dark, modern agency-style site.
 
 ## Evidence on Hand

@@ -2,48 +2,56 @@
 name: KimTech Portfolio
 description: I build systems that grow businesses.
 colors:
-  page-near-black: "#080b0b"
-  page-raised: "#0c1110"
-  surface: "#101615"
-  surface-raised: "#151c1a"
-  surface-hover: "#192321"
-  line: "#222c29"
-  line-strong: "#30413b"
-  ink: "#f3f7f5"
-  ink-soft: "#d3ded9"
-  muted: "#9eada7"
-  faint: "#76847e"
+  page-near-black: "#08090a"
+  surface: "#0e1012"
+  surface-raised: "#14171a"
+  surface-hover: "#191c20"
+  line: "rgba(242, 239, 230, 0.08)"
+  line-strong: "rgba(242, 239, 230, 0.16)"
+  ink: "#f2efe6"
+  ink-soft: "rgba(242, 239, 230, 0.82)"
+  muted: "rgba(242, 239, 230, 0.64)"
+  faint: "rgba(242, 239, 230, 0.5)"
   growth-emerald: "#10b981"
-  emerald-light: "#45dfb2"
   signal-cyan: "#22d3ee"
   amber-gold: "#f2bf57"
+  amber-ink: "#171107"
+  ink-on-accent: "#05110e"
+  error: "#ff9a87"
+  error-soft: "#f0bbb2"
 typography:
   display:
-    fontFamily: "Space Grotesk, sans-serif"
-    fontSize: "clamp(3.35rem, 6.25vw, 5.55rem)"
+    fontFamily: "Outfit, sans-serif"
+    fontSize: "clamp(3.35rem, 7.4vw, 6rem)"
     fontWeight: 600
     lineHeight: 1.02
-    letterSpacing: "-0.065em"
+    letterSpacing: "-0.04em"
   headline:
-    fontFamily: "Space Grotesk, sans-serif"
+    fontFamily: "Outfit, sans-serif"
     fontSize: "clamp(2rem, 4vw, 3.15rem)"
     fontWeight: 550
     lineHeight: 1.12
-    letterSpacing: "-0.055em"
+    letterSpacing: "-0.035em"
+  editorial:
+    fontFamily: "Instrument Serif, Georgia, serif"
+    fontSize: "inherit"
+    fontWeight: 400
+    lineHeight: "inherit"
+    letterSpacing: "-0.035em"
   body:
-    fontFamily: "Inter, sans-serif"
-    fontSize: "15px"
+    fontFamily: "Plus Jakarta Sans, sans-serif"
+    fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.65
   label:
-    fontFamily: "Inter, sans-serif"
-    fontSize: "11px"
+    fontFamily: "Plus Jakarta Sans, sans-serif"
+    fontSize: "13px"
     fontWeight: 650
     lineHeight: 1.2
-    letterSpacing: "0.11em"
+    letterSpacing: "0.01em"
   code:
-    fontFamily: "ui-monospace, Cascadia Code, Consolas, monospace"
-    fontSize: "13px"
+    fontFamily: "JetBrains Mono, ui-monospace, monospace"
+    fontSize: "12px"
     fontWeight: 400
     lineHeight: 2.25
 rounded:
@@ -52,16 +60,22 @@ rounded:
   md: "16px"
   lg: "23px"
   field: "8px"
+spacing:
+  space-1: "8px"
+  space-2: "16px"
+  space-3: "24px"
+  space-4: "32px"
+  space-5: "40px"
 components:
   button-primary:
-    backgroundColor: "{colors.growth-emerald}"
-    textColor: "#05110e"
+    backgroundColor: "var(--gradient)"
+    textColor: "{colors.ink-on-accent}"
     rounded: "{rounded.sm}"
     padding: "0 19px"
     height: "48px"
   chip-default:
-    backgroundColor: "rgba(255, 255, 255, 0.025)"
-    textColor: "#b5c1bb"
+    backgroundColor: "rgba(242, 239, 230, 0.025)"
+    textColor: "{colors.ink-soft}"
     rounded: "{rounded.xs}"
     padding: "3px 8px"
     height: "25px"
@@ -69,15 +83,15 @@ components:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     rounded: "{rounded.md}"
-    padding: "19px 17px 18px"
+    padding: "32px"
   contact-field:
-    backgroundColor: "#0b100e"
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     rounded: "{rounded.field}"
     padding: "11px 12px"
     height: "45px"
   button-secondary:
-    backgroundColor: "rgba(255, 255, 255, 0.025)"
+    backgroundColor: "rgba(242, 239, 230, 0.025)"
     textColor: "{colors.ink-soft}"
     rounded: "{rounded.sm}"
     padding: "0 19px"
@@ -88,18 +102,19 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Growth Systems Console"**
+**Creative North Star: "The Proof-First Studio"**
 
-KimTech translates the language of practical software into a personal, welcoming portfolio. A near-black workspace gives the content room to breathe; compact code details, precise borders, and restrained emerald-to-cyan signals suggest systems thinking without making the site feel like a developer dashboard.
+KimTech is a personal portfolio for clear capability and verifiable work. A warm near-black canvas, generous spacing, and editorial typography let the work and its context lead; a restrained emerald-to-cyan signal marks action and selected pricing without turning the site into a dashboard.
 
-The visual story moves from a clear promise to services, honest project evidence, working process, transparent starting points, and a direct invitation to collaborate. Dark surfaces and the technical preview are supporting material: Kim's work and the next step stay in the foreground.
+The visual story moves from a clear promise to services, honest project evidence, working process, transparent starting points, and a direct invitation to collaborate. The illustrated code preview is explicitly labeled, and empty project or testimonial states remain honest until real material is available.
 
 **Key Characteristics:**
 
-- High-contrast near-black foundation with layered green-tinted surfaces.
-- Emerald and cyan signal actions, progress, and interactive focus.
-- Space Grotesk brings character to headlines; Inter keeps longer copy practical.
+- Warm-cream text on a near-black foundation, with flat charcoal surfaces and fine neutral borders.
+- Emerald and cyan signal actions and featured pricing; amber is reserved for popular-price badges.
+- Outfit headlines, Plus Jakarta Sans body copy, Instrument Serif accents, and JetBrains Mono for real code.
 - Code and data styling appears only where it carries real meaning.
+- A subtle grain texture and one soft emerald glow behind the home hero; no decorative grid or extra ambient gradients.
 
 ## Colors
 
@@ -108,11 +123,10 @@ The palette pairs deep neutral surfaces with a clear emerald-to-cyan signal, kee
 ### Primary
 
 - **Growth Emerald**: primary actions, availability indicators, and positive states.
-- **Emerald Light**: emphasized headline words, small icons, and active interface details.
 
 ### Secondary
 
-- **Signal Cyan**: focus visibility, secondary emphasis, and the cool end of the action gradient.
+- **Signal Cyan**: focus visibility and the cool end of the signature action and featured-pricing gradient.
 
 ### Tertiary
 
@@ -120,31 +134,31 @@ The palette pairs deep neutral surfaces with a clear emerald-to-cyan signal, kee
 
 ### Neutral
 
-- **Near-black** and **Raised Near-black**: page canvas and alternate section backgrounds.
-- **Deep Green Surface**, **Raised Surface**, and **Hover Surface**: cards and interactive surface states.
+- **Near-black**: `#08090a`; **Charcoal Surface**: `#0e1012`; **Raised Surface**: `#14171a`.
+- **Warm Cream**: `#f2efe6`; use tinted alpha variants for secondary text and fine borders.
 - **Soft Ink** and **Primary Ink**: supporting text and high-priority text.
-- **Muted Gray-green** and **Faint Gray-green**: secondary copy and low-priority labels.
-- **Quiet Line** and **Strong Line**: separators, outlines, and control borders.
+- **Quiet Line** and **Strong Line**: cream at 8% and 16% opacity for separators and controls.
 
 ### Named Rules
 
-**The Accent Discipline Rule.** Emerald and cyan communicate action or state; amber remains specific to the popular-pricing marker.
+**The Accent Discipline Rule.** Emerald and cyan communicate action or featured pricing; amber appears only in the popular-pricing badge.
 
 ## Typography
 
-**Display Font:** Space Grotesk (with a sans-serif fallback)  
-**Body Font:** Inter (with a sans-serif fallback)  
-**Label/Mono Font:** Inter for interface labels; a system monospace stack for code and implementation details.
+- **Display Font:** Outfit (with a sans-serif fallback)
+- **Body Font:** Plus Jakarta Sans (with a sans-serif fallback)
+- **Editorial Accent:** Instrument Serif
+- **Mono Font:** JetBrains Mono for code and measured implementation details.
 
-**Character:** Space Grotesk gives headings a compact, engineered silhouette with tight tracking. Inter supports calm, highly legible reading, while monospace is reserved for actual code, technical values, and small process markers.
+**Character:** Outfit gives headings confident shape without crowding the copy. Plus Jakarta Sans supports calm, highly legible reading; Instrument Serif adds a restrained editorial note; monospace is reserved for actual code and measured values.
 
 ### Hierarchy
 
-- **Display** (600, responsive clamp, tight line-height): the home-page promise and major page titles.
+- **Display** (600, responsive clamp to 6rem, 1.02 line-height): the home-page promise and major page titles.
 - **Headline** (550, responsive clamp): section headings, balanced and clearly separated from body copy.
 - **Title** (550, 24px): card and form-panel titles.
-- **Body** (400, 15px, 1.65 line-height): primary reading copy, with descriptions kept to a comfortable measure.
-- **Label** (650, 11px, tracked uppercase): short section eyebrows and metadata labels.
+- **Body** (400, 16px, 1.65 line-height): primary reading copy, with descriptions kept to a comfortable measure.
+- **Label** (650, 13px): short section eyebrows and metadata labels.
 - **Code** (400, responsive 11–13px, generous line-height): code-window content only.
 
 ### Named Rules
@@ -153,13 +167,13 @@ The palette pairs deep neutral surfaces with a clear emerald-to-cyan signal, kee
 
 ## Layout
 
-Content sits in a centered, maximum-width column. Desktop gutters are generous and consistent; they tighten on small screens while preserving readable breathing room. Sections use a spacious vertical rhythm, with tinted full-width bands alternating against the page canvas to mark changes in topic without adding visual clutter.
+Content sits in a centered, maximum-width column. An 8px spacing base and 96–160px desktop section rhythm provide generous separation; mobile section padding stays within 64–96px. Cards use 12-column bento compositions on wide screens, simplifying to two columns and then one as space narrows.
 
-The home hero uses a two-column composition on wide screens: the statement and actions lead on the left, while an illustrative workflow preview sits on the right. It collapses to a single column on tablet and mobile. Service and supporting content grids reduce columns at narrower widths, and the navigation becomes an accessible menu on smaller screens. Responsive breakpoints are 1080px, 820px, 640px, and 380px.
+The home hero uses a two-column composition on wide screens: the statement and actions lead on the left, while an illustrative workflow preview sits on the right. It collapses to a single column on tablet and mobile. Service and reason cards use deliberately varied spans rather than identical tiles; the navigation becomes an accessible menu on smaller screens. Responsive breakpoints are 1080px, 820px, 640px, and 380px.
 
 ## Elevation & Depth
 
-Depth comes primarily from tonal surface changes and fine borders. Soft, offset shadows distinguish the code preview, form panel, and hoverable cards from the canvas; they should stay subtle and directional rather than become a colored halo. Focus is explicit and keyboard-visible, and reduced-motion preferences remove nonessential animation and scrolling movement.
+Depth comes primarily from tonal surface changes and fine borders. The hero glow is the only atmospheric blur; offset neutral shadows distinguish the code preview and focused surfaces. Focus is explicit and keyboard-visible, and reduced-motion preferences remove nonessential animation and scrolling movement.
 
 ## Shapes
 
@@ -170,7 +184,7 @@ Corners are softly rounded rather than pill-shaped. Buttons and navigation contr
 ### Buttons
 
 - **Character:** compact, confident actions with clear primary/secondary contrast.
-- **Primary:** emerald-to-cyan gradient, dark text, comfortable horizontal padding, and a subtle shadow.
+- **Primary:** emerald-to-cyan gradient, dark text, comfortable horizontal padding, and a neutral offset shadow.
 - **Secondary:** quiet translucent fill and a strong neutral border; hover introduces a restrained emerald tint.
 - **Hover / Focus:** slight upward movement for enabled buttons; preserve the shared cyan keyboard focus outline.
 - **Small:** reduce height and padding for navigation and dense card actions.
@@ -183,7 +197,7 @@ Corners are softly rounded rather than pill-shaped. Buttons and navigation contr
 ### Cards / Containers
 
 - **Corner Style:** soft medium rounding with a thin quiet border.
-- **Background:** deep surface with a faint directional highlight; hoverable cards lift slightly and use a raised surface.
+- **Background:** flat charcoal surface; hoverable cards lift slightly and use a raised surface.
 - **Shadow Strategy:** mostly flat at rest; a soft shadow appears on hover or on prominent panels.
 - **Internal Padding:** compact in dense service cards and more generous in primary project and contact panels.
 
@@ -195,7 +209,7 @@ Corners are softly rounded rather than pill-shaped. Buttons and navigation contr
 
 ### Navigation
 
-- **Style:** sticky, translucent near-black header with muted links and an understated brand mark.
+- **Style:** sticky near-black header with muted links and an understated brand mark.
 - **States:** active and hovered links move to primary ink; the call to action remains visually distinct.
 - **Mobile:** replace desktop links with a keyboard-accessible menu panel beneath the header.
 

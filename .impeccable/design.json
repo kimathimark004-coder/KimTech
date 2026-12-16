@@ -3,10 +3,140 @@
   "generatedAt": "2026-12-16T17:00:02.7918633+03:00",
   "title": "Design System: KimTech Portfolio",
   "extensions": {
+    "colorMeta": {
+      "page-near-black": {
+        "role": "neutral",
+        "displayName": "Near-black Canvas",
+        "canonical": "#08090a",
+        "tonalRamp": ["oklch(12% 0.006 90)", "oklch(20% 0.006 90)", "oklch(28% 0.006 90)", "oklch(36% 0.006 90)", "oklch(44% 0.006 90)", "oklch(54% 0.006 90)", "oklch(70% 0.006 90)", "oklch(94% 0.006 90)"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Charcoal Surface",
+        "canonical": "#0e1012",
+        "tonalRamp": ["oklch(14% 0.006 90)", "oklch(22% 0.006 90)", "oklch(30% 0.006 90)", "oklch(38% 0.006 90)", "oklch(46% 0.006 90)", "oklch(56% 0.006 90)", "oklch(72% 0.006 90)", "oklch(94% 0.006 90)"]
+      },
+      "surface-raised": {
+        "role": "neutral",
+        "displayName": "Raised Charcoal",
+        "canonical": "#14171a",
+        "tonalRamp": ["oklch(17% 0.006 90)", "oklch(25% 0.006 90)", "oklch(33% 0.006 90)", "oklch(41% 0.006 90)", "oklch(49% 0.006 90)", "oklch(59% 0.006 90)", "oklch(75% 0.006 90)", "oklch(94% 0.006 90)"]
+      },
+      "surface-hover": {
+        "role": "neutral",
+        "displayName": "Hover Charcoal",
+        "canonical": "#191c20",
+        "tonalRamp": ["oklch(20% 0.006 90)", "oklch(28% 0.006 90)", "oklch(36% 0.006 90)", "oklch(44% 0.006 90)", "oklch(52% 0.006 90)", "oklch(62% 0.006 90)", "oklch(78% 0.006 90)", "oklch(94% 0.006 90)"]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Quiet Cream Line",
+        "canonical": "rgba(242, 239, 230, 0.08)",
+        "tonalRamp": ["oklch(18% 0.015 90)", "oklch(26% 0.015 90)", "oklch(34% 0.015 90)", "oklch(42% 0.015 90)", "oklch(50% 0.015 90)", "oklch(60% 0.015 90)", "oklch(76% 0.015 90)", "oklch(94% 0.015 90)"]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong Cream Line",
+        "canonical": "rgba(242, 239, 230, 0.16)",
+        "tonalRamp": ["oklch(18% 0.015 90)", "oklch(26% 0.015 90)", "oklch(34% 0.015 90)", "oklch(42% 0.015 90)", "oklch(50% 0.015 90)", "oklch(60% 0.015 90)", "oklch(76% 0.015 90)", "oklch(94% 0.015 90)"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Warm Cream Ink",
+        "canonical": "#f2efe6",
+        "tonalRamp": ["oklch(18% 0.018 90)", "oklch(28% 0.018 90)", "oklch(38% 0.018 90)", "oklch(48% 0.018 90)", "oklch(58% 0.018 90)", "oklch(68% 0.018 90)", "oklch(80% 0.018 90)", "oklch(96% 0.018 90)"]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Warm Cream",
+        "canonical": "rgba(242, 239, 230, 0.82)",
+        "tonalRamp": ["oklch(18% 0.018 90)", "oklch(28% 0.018 90)", "oklch(38% 0.018 90)", "oklch(48% 0.018 90)", "oklch(58% 0.018 90)", "oklch(68% 0.018 90)", "oklch(80% 0.018 90)", "oklch(96% 0.018 90)"]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Warm Cream",
+        "canonical": "rgba(242, 239, 230, 0.64)",
+        "tonalRamp": ["oklch(18% 0.018 90)", "oklch(28% 0.018 90)", "oklch(38% 0.018 90)", "oklch(48% 0.018 90)", "oklch(58% 0.018 90)", "oklch(68% 0.018 90)", "oklch(80% 0.018 90)", "oklch(96% 0.018 90)"]
+      },
+      "faint": {
+        "role": "neutral",
+        "displayName": "Faint Warm Cream",
+        "canonical": "rgba(242, 239, 230, 0.5)",
+        "tonalRamp": ["oklch(18% 0.018 90)", "oklch(28% 0.018 90)", "oklch(38% 0.018 90)", "oklch(48% 0.018 90)", "oklch(58% 0.018 90)", "oklch(68% 0.018 90)", "oklch(80% 0.018 90)", "oklch(96% 0.018 90)"]
+      },
+      "growth-emerald": {
+        "role": "primary",
+        "displayName": "Growth Emerald",
+        "canonical": "#10b981",
+        "tonalRamp": ["oklch(16% 0.16 160)", "oklch(24% 0.16 160)", "oklch(32% 0.16 160)", "oklch(42% 0.16 160)", "oklch(52% 0.16 160)", "oklch(62% 0.16 160)", "oklch(74% 0.16 160)", "oklch(90% 0.16 160)"]
+      },
+      "signal-cyan": {
+        "role": "secondary",
+        "displayName": "Signal Cyan",
+        "canonical": "#22d3ee",
+        "tonalRamp": ["oklch(16% 0.14 205)", "oklch(24% 0.14 205)", "oklch(32% 0.14 205)", "oklch(42% 0.14 205)", "oklch(52% 0.14 205)", "oklch(62% 0.14 205)", "oklch(74% 0.14 205)", "oklch(90% 0.14 205)"]
+      },
+      "amber-gold": {
+        "role": "tertiary",
+        "displayName": "Popular Badge Amber",
+        "canonical": "#f2bf57",
+        "tonalRamp": ["oklch(16% 0.13 80)", "oklch(24% 0.13 80)", "oklch(32% 0.13 80)", "oklch(42% 0.13 80)", "oklch(52% 0.13 80)", "oklch(62% 0.13 80)", "oklch(74% 0.13 80)", "oklch(90% 0.13 80)"]
+      },
+      "amber-ink": {
+        "role": "neutral",
+        "displayName": "Amber Badge Ink",
+        "canonical": "#171107",
+        "tonalRamp": ["oklch(12% 0.02 80)", "oklch(20% 0.02 80)", "oklch(28% 0.02 80)", "oklch(36% 0.02 80)", "oklch(44% 0.02 80)", "oklch(54% 0.02 80)", "oklch(70% 0.02 80)", "oklch(90% 0.02 80)"]
+      },
+      "ink-on-accent": {
+        "role": "neutral",
+        "displayName": "Accent Button Ink",
+        "canonical": "#05110e",
+        "tonalRamp": ["oklch(10% 0.02 160)", "oklch(18% 0.02 160)", "oklch(26% 0.02 160)", "oklch(34% 0.02 160)", "oklch(42% 0.02 160)", "oklch(52% 0.02 160)", "oklch(68% 0.02 160)", "oklch(90% 0.02 160)"]
+      },
+      "error": {
+        "role": "tertiary",
+        "displayName": "Error Coral",
+        "canonical": "#ff9a87",
+        "tonalRamp": ["oklch(16% 0.12 25)", "oklch(24% 0.12 25)", "oklch(32% 0.12 25)", "oklch(42% 0.12 25)", "oklch(52% 0.12 25)", "oklch(62% 0.12 25)", "oklch(74% 0.12 25)", "oklch(90% 0.12 25)"]
+      },
+      "error-soft": {
+        "role": "tertiary",
+        "displayName": "Soft Error Coral",
+        "canonical": "#f0bbb2",
+        "tonalRamp": ["oklch(16% 0.08 25)", "oklch(24% 0.08 25)", "oklch(32% 0.08 25)", "oklch(42% 0.08 25)", "oklch(52% 0.08 25)", "oklch(62% 0.08 25)", "oklch(74% 0.08 25)", "oklch(90% 0.08 25)"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Outfit Display",
+        "purpose": "Hero headlines and major page titles."
+      },
+      "headline": {
+        "displayName": "Outfit Headline",
+        "purpose": "Section and card headings."
+      },
+      "editorial": {
+        "displayName": "Instrument Serif Accent",
+        "purpose": "Selective editorial emphasis in the home-page promise and about introduction."
+      },
+      "body": {
+        "displayName": "Plus Jakarta Sans",
+        "purpose": "Body copy and interface text."
+      },
+      "label": {
+        "displayName": "Plus Jakarta Sans Label",
+        "purpose": "Short labels and interface metadata."
+      },
+      "code": {
+        "displayName": "JetBrains Mono",
+        "purpose": "Code, measured values, and real technical details."
+      }
+    },
     "shadows": [
       {
         "name": "code-preview",
-        "value": "0 30px 80px rgba(0, 0, 0, 0.48), 12px 20px 70px rgba(16, 185, 129, 0.075)",
+        "value": "0 30px 80px rgba(0, 0, 0, 0.42)",
         "purpose": "Separate the illustrative code preview from the hero canvas."
       },
       {
@@ -53,7 +183,7 @@
       "refersTo": "button-primary",
       "description": "High-visibility action for starting a project conversation.",
       "html": "<button class=\"ds-button-primary\">Get started</button>",
-      "css": ".ds-button-primary { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 0 19px; border: 1px solid transparent; border-radius: 10px; background: var(--gradient); color: #05110e; font: 650 13px/1.2 var(--font-body), Arial, sans-serif; cursor: pointer; transition: transform 180ms ease, box-shadow 180ms ease; box-shadow: 0 8px 26px rgba(16, 185, 129, 0.14); } .ds-button-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(34, 211, 238, 0.16); } .ds-button-primary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }"
+      "css": ".ds-button-primary { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 0 19px; border: 1px solid transparent; border-radius: 10px; background: var(--gradient); color: var(--ink-on-accent); font: 650 13px/1.2 var(--font-body), sans-serif; cursor: pointer; transition: transform 180ms ease, box-shadow 180ms ease; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24); } .ds-button-primary:hover { transform: translateY(-2px); box-shadow: 0 11px 26px rgba(0, 0, 0, 0.3); } .ds-button-primary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }"
     },
     {
       "name": "Secondary Button",
@@ -61,7 +191,7 @@
       "refersTo": "button-secondary",
       "description": "Quiet alternative for browsing projects or services.",
       "html": "<button class=\"ds-button-secondary\">View projects</button>",
-      "css": ".ds-button-secondary { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 0 19px; border: 1px solid var(--line-strong); border-radius: 10px; background: rgba(255, 255, 255, 0.025); color: var(--ink-soft); font: 650 13px/1.2 var(--font-body), Arial, sans-serif; cursor: pointer; transition: transform 180ms ease, border-color 180ms ease, background 180ms ease; } .ds-button-secondary:hover { transform: translateY(-2px); border-color: rgba(69, 223, 178, 0.55); background: rgba(16, 185, 129, 0.075); } .ds-button-secondary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }"
+      "css": ".ds-button-secondary { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 0 19px; border: 1px solid var(--line-strong); border-radius: 10px; background: rgba(242, 239, 230, 0.025); color: var(--ink-soft); font: 650 13px/1.2 var(--font-body), sans-serif; cursor: pointer; transition: transform 180ms ease, border-color 180ms ease, background 180ms ease; } .ds-button-secondary:hover { transform: translateY(-2px); border-color: var(--green); background: rgba(16, 185, 129, 0.075); } .ds-button-secondary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }"
     },
     {
       "name": "Technology Chip",
@@ -69,7 +199,7 @@
       "refersTo": "chip-default",
       "description": "Low-emphasis label for tools and implementation metadata.",
       "html": "<span class=\"ds-chip\">TypeScript</span>",
-      "css": ".ds-chip { display: inline-flex; min-height: 25px; align-items: center; padding: 3px 8px; border: 1px solid #2a3732; border-radius: 6px; background: rgba(255, 255, 255, 0.025); color: #b5c1bb; font: 400 9px/1.35 var(--font-body), Arial, sans-serif; }"
+      "css": ".ds-chip { display: inline-flex; min-height: 25px; align-items: center; padding: 3px 8px; border: 1px solid var(--line-strong); border-radius: 6px; background: rgba(242, 239, 230, 0.025); color: var(--ink-soft); font: 400 9px/1.35 var(--font-body), sans-serif; }"
     },
     {
       "name": "Surface Card",
@@ -77,7 +207,7 @@
       "refersTo": "surface-card",
       "description": "Quiet, bordered surface for service and project content.",
       "html": "<article class=\"ds-card\"><h3>Service detail</h3><p>Clear scope, practical outcomes.</p></article>",
-      "css": ".ds-card { padding: 19px 17px 18px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(155deg, rgba(255, 255, 255, 0.025), transparent 54%), var(--surface); color: var(--ink); transition: transform 200ms ease, border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease; } .ds-card:hover { transform: translateY(-3px); border-color: rgba(69, 223, 178, 0.34); background-color: var(--surface-raised); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.2); } .ds-card h3 { margin: 0 0 8px; font: 550 18px/1.25 var(--font-heading), Arial, sans-serif; } .ds-card p { margin: 0; color: var(--muted); font: 400 13px/1.6 var(--font-body), Arial, sans-serif; }"
+      "css": ".ds-card { padding: 32px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); transition: transform 200ms ease, border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease; } .ds-card:hover { transform: translateY(-3px); border-color: var(--line-strong); background-color: var(--surface-hover); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.2); } .ds-card h3 { margin: 0 0 8px; font: 550 20px/1.25 var(--font-heading), sans-serif; } .ds-card p { margin: 0; color: var(--muted); font: 400 14px/1.6 var(--font-body), sans-serif; }"
     },
     {
       "name": "Contact Field",
@@ -85,22 +215,39 @@
       "refersTo": "contact-field",
       "description": "Dark inset field with clear focus and readable text.",
       "html": "<label class=\"ds-field\">Email<input type=\"email\" placeholder=\"you@example.com\" /></label>",
-      "css": ".ds-field { display: grid; gap: 7px; color: var(--ink-soft); font: 550 10px/1.4 var(--font-body), Arial, sans-serif; } .ds-field input { width: 100%; min-height: 45px; padding: 11px 12px; border: 1px solid #293530; border-radius: 8px; outline: 0; background: #0b100e; color: var(--ink); font: 400 12px/1.4 var(--font-body), Arial, sans-serif; transition: border-color 150ms ease, background-color 150ms ease; } .ds-field input::placeholder { color: #77847e; } .ds-field input:focus { border-color: rgba(69, 223, 178, 0.7); background: #0d1411; } .ds-field input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }"
+      "css": ".ds-field { display: grid; gap: 7px; color: var(--ink-soft); font: 550 10px/1.4 var(--font-body), sans-serif; } .ds-field input { width: 100%; min-height: 45px; padding: 11px 12px; border: 1px solid var(--line-strong); border-radius: 8px; outline: 0; background: var(--surface); color: var(--ink); font: 400 12px/1.4 var(--font-body), sans-serif; transition: border-color 150ms ease, background-color 150ms ease; } .ds-field input::placeholder { color: var(--faint); } .ds-field input:focus { border-color: var(--green); background: var(--surface-raised); } .ds-field input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }"
+    },
+    {
+      "name": "Site Navigation",
+      "kind": "nav",
+      "refersTo": "site-header",
+      "description": "Quiet sticky navigation with a clear brand and contact action.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-brand\" href=\"#\">KimTech</a><a href=\"#\">Work</a><a href=\"#\">Contact</a></nav>",
+      "css": ".ds-nav { display: flex; min-height: 64px; align-items: center; gap: 28px; padding: 0 24px; border-bottom: 1px solid var(--line); background: var(--page); color: var(--muted); font: 500 13px/1.2 var(--font-body), sans-serif; } .ds-nav a { transition: color 160ms ease; } .ds-nav a:hover, .ds-nav a:focus-visible { color: var(--ink); } .ds-nav .ds-nav-brand { margin-right: auto; color: var(--ink); font: 700 19px/1.2 var(--font-heading), sans-serif; letter-spacing: -0.03em; }"
+    },
+    {
+      "name": "Featured Pricing Card",
+      "kind": "card",
+      "refersTo": "price-card-popular",
+      "description": "Highlights the Growth and Automation Bot packages without changing their pricing.",
+      "html": "<article class=\"ds-price-card\"><span class=\"ds-price-badge\">Most popular</span><h3>Growth</h3></article>",
+      "css": ".ds-price-card { position: relative; padding: 24px; border: 1px solid transparent; border-radius: 16px; background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--gradient) border-box; color: var(--ink); box-shadow: 0 14px 36px rgba(16, 185, 129, 0.08); } .ds-price-card h3 { margin: 0; font: 550 20px/1.25 var(--font-heading), sans-serif; } .ds-price-badge { position: absolute; top: -11px; right: 18px; padding: 5px 10px; border-radius: 6px; background: var(--amber); color: var(--amber-ink); font: 750 9px/1.2 var(--font-body), sans-serif; text-transform: uppercase; }"
     }
   ],
   "narrative": {
-    "northStar": "The Growth Systems Console",
-    "overview": "KimTech translates the language of practical software into a personal, welcoming portfolio. A near-black workspace gives the content room to breathe; compact code details, precise borders, and restrained emerald-to-cyan signals suggest systems thinking without making the site feel like a developer dashboard.\n\nThe visual story moves from a clear promise to services, honest project evidence, working process, transparent starting points, and a direct invitation to collaborate. Dark surfaces and the technical preview are supporting material: Kim's work and the next step stay in the foreground.",
+    "northStar": "The Proof-First Studio",
+    "overview": "KimTech is a personal portfolio for clear capability and verifiable work. A warm near-black canvas, generous spacing, and editorial typography let the work and its context lead; a restrained emerald-to-cyan signal marks action and selected pricing without turning the site into a dashboard.\n\nThe visual story moves from a clear promise to services, honest project evidence, working process, transparent starting points, and a direct invitation to collaborate. The illustrated code preview is explicitly labeled, and empty project or testimonial states remain honest until real material is available.",
     "keyCharacteristics": [
-      "High-contrast near-black foundation with layered green-tinted surfaces.",
-      "Emerald and cyan signal actions, progress, and interactive focus.",
-      "Space Grotesk brings character to headlines; Inter keeps longer copy practical.",
-      "Code and data styling appears only where it carries real meaning."
+      "Warm-cream text on a near-black foundation, with flat charcoal surfaces and fine neutral borders.",
+      "Emerald and cyan signal actions and featured pricing; amber is reserved for popular-price badges.",
+      "Outfit headlines, Plus Jakarta Sans body copy, Instrument Serif accents, and JetBrains Mono for real code.",
+      "Code and data styling appears only where it carries real meaning.",
+      "A subtle grain texture and one soft emerald glow behind the home hero; no decorative grid or extra ambient gradients."
     ],
     "rules": [
       {
         "name": "The Accent Discipline Rule",
-        "body": "Emerald and cyan communicate action or state; amber remains specific to the popular-pricing marker.",
+        "body": "Emerald and cyan communicate action or featured pricing; amber appears only in the popular-pricing badge.",
         "section": "colors"
       },
       {
@@ -119,7 +266,7 @@
       "Don't invent client work, testimonials, or performance claims to fill portfolio space.",
       "Don't use amber as a general-purpose accent or status color.",
       "Don't apply monospace to ordinary copy or use gradients as decorative text treatment.",
-      "Don't add glow or blur effects that compete with the content."
+      "Don't add ambient glow, grid patterns, or blur beyond the single hero treatment."
     ]
   }
 }

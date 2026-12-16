@@ -7,17 +7,14 @@ import {
   Check,
   Clock3,
   Code2,
-  Compass,
   MapPin,
   MessageCircle,
-  Workflow,
 } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { FaqList } from "@/components/faq-list";
 import { PricingCards } from "@/components/pricing-cards";
 import { ProjectGrid } from "@/components/project-grid";
 import { SectionHeading } from "@/components/section-heading";
-import { ServiceIcon } from "@/components/service-icon";
 import { Badge, ButtonLink, Card, Container, Reveal, Section } from "@/components/ui";
 import { customScope, pricingGroups } from "@data/pricing";
 import { services } from "@data/services";
@@ -37,25 +34,21 @@ const reasons = [
     title: "Performance-led builds",
     description:
       "Fast, accessible foundations help people find what they need and keep your site working across devices.",
-    icon: Code2,
   },
   {
     title: "Structured execution",
     description:
       "Clear milestones and a documented scope make progress visible from the first conversation to launch.",
-    icon: Workflow,
   },
   {
     title: "Business-first thinking",
     description:
       "Every technical choice should connect back to the people your business serves and the outcome you need.",
-    icon: Compass,
   },
   {
     title: "Clear collaboration",
     description:
       "You get direct communication, thoughtful trade-offs, and a practical hand-off when the work is done.",
-    icon: MessageCircle,
   },
 ];
 
@@ -86,9 +79,7 @@ export default async function HomePage() {
   return (
     <>
       <section className="hero-section">
-        <div className="hero-grid-pattern" aria-hidden="true" />
         <div className="hero-glow hero-glow-one" aria-hidden="true" />
-        <div className="hero-glow hero-glow-two" aria-hidden="true" />
         <Container className="hero-layout">
           <div className="hero-copy">
             <p className="hero-eyebrow">
@@ -192,16 +183,8 @@ export default async function HomePage() {
                 <span>KimTech / Nairobi</span>
               </div>
             </div>
-            <div className="orbit-note orbit-note-top">
-              <span className="orbit-note-icon">
-                <Code2 size={16} aria-hidden="true" />
-              </span>
-              Built around your goals
-            </div>
+            <div className="orbit-note orbit-note-top">Built around your goals</div>
             <div className="orbit-note orbit-note-bottom">
-              <span className="orbit-note-icon">
-                <Workflow size={16} aria-hidden="true" />
-              </span>
               Practical systems, not noise
             </div>
           </div>
@@ -243,14 +226,8 @@ export default async function HomePage() {
             </Link>
           </div>
           <div className="services-grid">
-            {services.map((service, index) => (
+            {services.map((service) => (
               <Card className="service-card" key={service.title}>
-                <div className="service-card-top">
-                  <span className="service-icon">
-                    <ServiceIcon name={service.icon} />
-                  </span>
-                  <span className="card-index">0{index + 1}</span>
-                </div>
                 <h3>{service.title}</h3>
                 <p>{service.description}</p>
                 <ul className="service-details">
@@ -310,11 +287,8 @@ export default async function HomePage() {
             />
           </div>
           <div className="reasons-grid">
-            {reasons.map(({ title, description, icon: Icon }) => (
+            {reasons.map(({ title, description }) => (
               <Card className="reason-card" key={title}>
-                <span className="reason-icon">
-                  <Icon size={19} strokeWidth={1.7} aria-hidden="true" />
-                </span>
                 <h3>{title}</h3>
                 <p>{description}</p>
               </Card>

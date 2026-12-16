@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { getProject } from "@/lib/projects";
+import { brandColors } from "@/lib/brand";
 
 export const alt = "KimTech project case study";
 export const size = { width: 1200, height: 630 };
@@ -21,24 +22,26 @@ export default async function OpenGraphImage({
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        background: "#080b0b",
-        color: "#f4f8f6",
+        background: brandColors.page,
+        color: brandColors.ink,
         padding: "72px",
         fontFamily: "sans-serif",
-        border: "1px solid #263230",
+        border: `1px solid ${brandColors.line}`,
       }}
     >
-      <div style={{ color: "#40d8ae", fontSize: 28, fontWeight: 700 }}>KIMTECH</div>
+      <div style={{ color: brandColors.green, fontSize: 28, fontWeight: 700 }}>
+        KIMTECH
+      </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-        <div style={{ color: "#91a49c", fontSize: 24 }}>PROJECT CASE STUDY</div>
+        <div style={{ color: brandColors.faint, fontSize: 24 }}>PROJECT CASE STUDY</div>
         <div style={{ fontSize: 62, fontWeight: 700, lineHeight: 1.08 }}>
           {project?.title ?? "Digital work, built with purpose."}
         </div>
-        <div style={{ color: "#b1beb9", fontSize: 26, maxWidth: 900 }}>
+        <div style={{ color: brandColors.muted, fontSize: 26, maxWidth: 900 }}>
           {project?.summary ?? "I build systems that grow businesses."}
         </div>
       </div>
-      <div style={{ color: "#91a49c", fontSize: 20 }}>Kim · Nairobi, Kenya</div>
+      <div style={{ color: brandColors.faint, fontSize: 20 }}>Kim · Nairobi, Kenya</div>
     </div>,
     size,
   );

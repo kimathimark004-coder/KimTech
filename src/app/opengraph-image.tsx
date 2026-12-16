@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { brandColors } from "@/lib/brand";
 
 export const alt = "KimTech — I build systems that grow businesses.";
 export const size = { width: 1200, height: 630 };
@@ -14,22 +15,22 @@ export default function OpenGraphImage() {
         flexDirection: "column",
         alignItems: "flex-start",
         justifyContent: "space-between",
-        background: "#08090A",
-        color: "#F2EFE6",
+        background: brandColors.page,
+        color: brandColors.ink,
         padding: "82px 92px",
-        fontFamily: "Arial, sans-serif",
+        fontFamily: "sans-serif",
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
         <svg width="86" height="84" viewBox="0 0 124 120">
           <defs>
             <linearGradient id="kimtech-og-gradient" x1="49" y1="64" x2="112" y2="108">
-              <stop offset="0" stopColor="#10B981" />
-              <stop offset="1" stopColor="#22D3EE" />
+              <stop offset="0" stopColor={brandColors.green} />
+              <stop offset="1" stopColor={brandColors.cyan} />
             </linearGradient>
           </defs>
-          <polygon points="12,12 38,12 38,108 12,108" fill="#F2EFE6" />
-          <polygon points="84,12 112,12 77.2,56 49.2,56" fill="#F2EFE6" />
+          <polygon points="12,12 38,12 38,108 12,108" fill={brandColors.ink} />
+          <polygon points="84,12 112,12 77.2,56 49.2,56" fill={brandColors.ink} />
           <polygon
             points="49.2,64 77.2,64 112,108 84,108"
             fill="url(#kimtech-og-gradient)"
@@ -39,7 +40,7 @@ export default function OpenGraphImage() {
           style={{ display: "flex", fontSize: 48, fontWeight: 600, letterSpacing: -2 }}
         >
           <span>Kim</span>
-          <span style={{ color: "#10B981" }}>Tech</span>
+          <span style={{ color: brandColors.green }}>Tech</span>
         </div>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 18, maxWidth: 970 }}>
@@ -48,11 +49,11 @@ export default function OpenGraphImage() {
         >
           I build systems that grow businesses.
         </div>
-        <div style={{ color: "rgba(242,239,230,0.62)", fontSize: 29 }}>
+        <div style={{ color: brandColors.muted, fontSize: 29 }}>
           Websites · Automations · Digital systems
         </div>
       </div>
-      <div style={{ color: "rgba(242,239,230,0.62)", fontSize: 21 }}>
+      <div style={{ color: brandColors.muted, fontSize: 21 }}>
         Kim · Nairobi, Kenya · Remote-friendly
       </div>
     </div>,
