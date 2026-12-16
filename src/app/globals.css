@@ -176,6 +176,14 @@ img {
   top: 0;
   border-bottom: 1px solid var(--line);
   background: var(--page);
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease;
+}
+
+.site-header.is-scrolled {
+  border-bottom-color: var(--line-strong);
+  background: rgba(8, 9, 10, 0.96);
 }
 
 .header-inner {
@@ -185,6 +193,11 @@ img {
   align-items: center;
   justify-content: space-between;
   margin-inline: auto;
+  transition: height 220ms ease;
+}
+
+.site-header.is-scrolled .header-inner {
+  height: 68px;
 }
 
 .brand {
@@ -416,7 +429,6 @@ img {
 .hero-copy {
   position: relative;
   z-index: 2;
-  animation: hero-copy-arrive 720ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .hero-eyebrow {
@@ -509,7 +521,6 @@ img {
   position: relative;
   min-width: 0;
   padding: 18px 0;
-  animation: hero-visual-arrive 860ms 120ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .code-window {
@@ -637,14 +648,6 @@ img {
   color: var(--green-light);
 }
 
-.result-cursor {
-  width: 5px;
-  height: 13px;
-  margin-left: auto;
-  background: var(--green-light);
-  animation: caret-blink 1.15s steps(2, start) infinite;
-}
-
 .code-window-caption {
   display: flex;
   justify-content: space-between;
@@ -714,19 +717,12 @@ img {
 
 .marquee-track {
   display: flex;
-  width: max-content;
-  animation: marquee-scroll 36s linear infinite;
-}
-
-.tech-marquee-section:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-.marquee-set {
-  display: flex;
+  width: min(var(--container), calc(100% - 48px));
   align-items: center;
-  gap: clamp(32px, 5vw, 68px);
-  padding-right: clamp(32px, 5vw, 68px);
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px clamp(24px, 4vw, 48px);
+  margin-inline: auto;
 }
 
 .marquee-item {
@@ -851,7 +847,6 @@ img {
   display: flex;
   flex-direction: column;
   padding: var(--space-4);
-  animation: card-rise 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .service-card:nth-child(-n + 2) {
@@ -862,22 +857,6 @@ img {
 .service-card:nth-child(n + 3) {
   min-height: 290px;
   grid-column: span 4;
-}
-
-.service-card:nth-child(2) {
-  animation-delay: 70ms;
-}
-
-.service-card:nth-child(3) {
-  animation-delay: 140ms;
-}
-
-.service-card:nth-child(4) {
-  animation-delay: 210ms;
-}
-
-.service-card:nth-child(5) {
-  animation-delay: 280ms;
 }
 
 .shortcut-icon {
@@ -2447,92 +2426,9 @@ a.shortcut-card:hover {
   color: var(--green-light);
 }
 
-@keyframes hero-copy-arrive {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes hero-visual-arrive {
-  from {
-    opacity: 0;
-    transform: translateX(16px) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0) scale(1);
-  }
-}
-
-@keyframes card-rise {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes marquee-scroll {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes caret-blink {
-  to {
-    visibility: hidden;
-  }
-}
-
 @keyframes spin {
   to {
     transform: rotate(360deg);
-  }
-}
-
-@supports (animation-timeline: view()) {
-  .reveal-on-scroll {
-    animation: section-reveal linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 30%;
-  }
-
-  .reason-card,
-  .process-step,
-  .stack-card {
-    animation: scroll-reveal linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 36%;
-  }
-}
-
-@keyframes section-reveal {
-  from {
-    opacity: 0.45;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes scroll-reveal {
-  from {
-    opacity: 0.35;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -2564,6 +2460,9 @@ a.shortcut-card:hover {
     height: 68px;
   }
 
+  .site-header.is-scrolled .header-inner {
+    height: 60px;
+  }
   .desktop-nav,
   .header-cta {
     display: none;
@@ -3062,6 +2961,57 @@ a.shortcut-card:hover {
 
   .code-window-caption {
     font-size: 8px;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .kimtech-logo:hover .kimtech-logo-lower,
+  .button:hover,
+  .service-card:hover,
+  .reason-card:hover,
+  .stack-card:hover,
+  .project-card:hover {
+    transform: none;
+  }
+
+  .button-primary:hover {
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
+  }
+
+  .button-secondary:hover {
+    border-color: var(--line-strong);
+    background: rgba(242, 239, 230, 0.025);
+  }
+
+  .service-card:hover,
+  .reason-card:hover,
+  .stack-card:hover,
+  .project-card:hover {
+    border-color: var(--line);
+    background-color: var(--surface);
+    box-shadow: none;
+  }
+
+  .project-card:hover .project-cover img {
+    transform: none;
+  }
+
+  .text-link:hover {
+    color: var(--green);
+  }
+
+  a.shortcut-card:hover {
+    border-color: var(--line);
+    background: rgba(242, 239, 230, 0.018);
+  }
+
+  .social-links a:hover {
+    border-color: var(--line);
+    color: var(--muted);
+  }
+
+  .code-window {
+    transform: none;
   }
 }
 

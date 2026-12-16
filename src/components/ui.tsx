@@ -68,7 +68,3 @@ export function ButtonLink({
     </Link>
   );
 }
-
-export function Reveal({ className = "", ...props }: ComponentProps<"div">) {
-  return <div className={`reveal-on-scroll ${className}`.trim()} {...props} />;
-}

@@ -152,9 +152,24 @@
         "purpose": "Animate button and link state changes without delaying feedback."
       },
       {
+        "name": "hero-glow-breath",
+        "value": "22s ease-in-out infinite",
+        "purpose": "Give the single hero glow a slow opacity-and-scale breath; remain static when reduced motion is requested."
+      },
+      {
+        "name": "scroll-aware-header",
+        "value": "220ms ease",
+        "purpose": "Compact the sticky header after scrolling while retaining native scrolling on touch devices."
+      },
+      {
+        "name": "smooth-desktop-scroll",
+        "value": "Lenis: lerp 0.1, smoothWheel true, syncTouch false",
+        "purpose": "Smooth wheel and anchor scrolling only for fine-pointer visitors who have not requested reduced motion."
+      },
+      {
         "name": "reduced-motion",
         "value": "prefers-reduced-motion: reduce",
-        "purpose": "Remove nonessential movement for visitors who request reduced motion."
+        "purpose": "Keep the hero glow static, use native scrolling, and remove nonessential CSS and Motion movement."
       }
     ],
     "breakpoints": [
@@ -221,7 +236,7 @@
       "name": "Site Navigation",
       "kind": "nav",
       "refersTo": "site-header",
-      "description": "Quiet sticky navigation with a clear brand and contact action.",
+      "description": "Quiet, scroll-aware sticky navigation with a clear brand and contact action.",
       "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-brand\" href=\"#\">KimTech</a><a href=\"#\">Work</a><a href=\"#\">Contact</a></nav>",
       "css": ".ds-nav { display: flex; min-height: 64px; align-items: center; gap: 28px; padding: 0 24px; border-bottom: 1px solid var(--line); background: var(--page); color: var(--muted); font: 500 13px/1.2 var(--font-body), sans-serif; } .ds-nav a { transition: color 160ms ease; } .ds-nav a:hover, .ds-nav a:focus-visible { color: var(--ink); } .ds-nav .ds-nav-brand { margin-right: auto; color: var(--ink); font: 700 19px/1.2 var(--font-heading), sans-serif; letter-spacing: -0.03em; }"
     },
@@ -242,7 +257,8 @@
       "Emerald and cyan signal actions and featured pricing; amber is reserved for popular-price badges.",
       "Outfit headlines, Plus Jakarta Sans body copy, Instrument Serif accents, and JetBrains Mono for real code.",
       "Code and data styling appears only where it carries real meaning.",
-      "A subtle grain texture and one soft emerald glow behind the home hero; no decorative grid or extra ambient gradients."
+      "A subtle grain texture and one slow-breathing emerald glow behind the home hero; no decorative grid or extra ambient gradients.",
+      "The technology toolkit remains static and wraps instead of moving continuously."
     ],
     "rules": [
       {
@@ -260,13 +276,15 @@
       "Do keep the opening promise and primary contact action visible immediately.",
       "Do label illustrative interface material clearly and distinguish it from verified project work.",
       "Do preserve the honest project empty state until real case studies are available.",
-      "Do keep focus states, responsive layouts, and reduced-motion behavior intact."
+      "Do keep focus states, responsive layouts, and reduced-motion behavior intact.",
+      "Do keep touch scrolling native and restrict hover-driven lifts to fine pointers."
     ],
     "donts": [
       "Don't invent client work, testimonials, or performance claims to fill portfolio space.",
       "Don't use amber as a general-purpose accent or status color.",
       "Don't apply monospace to ordinary copy or use gradients as decorative text treatment.",
-      "Don't add ambient glow, grid patterns, or blur beyond the single hero treatment."
+      "Don't add ambient glow, grid patterns, or blur beyond the single hero treatment.",
+      "Don't animate every section into view or smooth scroll for visitors who request reduced motion."
     ]
   }
 }

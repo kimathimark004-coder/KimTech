@@ -11,11 +11,12 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
+import { AmbientGlow } from "@/components/ambient-glow";
 import { FaqList } from "@/components/faq-list";
 import { PricingCards } from "@/components/pricing-cards";
 import { ProjectGrid } from "@/components/project-grid";
 import { SectionHeading } from "@/components/section-heading";
-import { Badge, ButtonLink, Card, Container, Reveal, Section } from "@/components/ui";
+import { Badge, ButtonLink, Card, Container, Section } from "@/components/ui";
 import { customScope, pricingGroups } from "@data/pricing";
 import { services } from "@data/services";
 import { getWhatsAppUrl, site } from "@data/site";
@@ -79,7 +80,7 @@ export default async function HomePage() {
   return (
     <>
       <section className="hero-section">
-        <div className="hero-glow hero-glow-one" aria-hidden="true" />
+        <AmbientGlow />
         <Container className="hero-layout">
           <div className="hero-copy">
             <p className="hero-eyebrow">
@@ -175,7 +176,6 @@ export default async function HomePage() {
                     <Check size={14} aria-hidden="true" />
                   </span>
                   <span>Made for people, ready to grow.</span>
-                  <span className="result-cursor" aria-hidden="true" />
                 </div>
               </div>
               <div className="code-window-caption">
@@ -200,15 +200,11 @@ export default async function HomePage() {
           <p className="marquee-label">Tools for thoughtful digital work</p>
         </div>
         <div className="marquee-track" aria-hidden="true">
-          {[0, 1].map((copy) => (
-            <div className="marquee-set" key={copy}>
-              {technologyMarquee.map((tool) => (
-                <span className="marquee-item" key={`${copy}-${tool}`}>
-                  <span className="marquee-mark" />
-                  {tool}
-                </span>
-              ))}
-            </div>
+          {technologyMarquee.map((tool) => (
+            <span className="marquee-item" key={tool}>
+              <span className="marquee-mark" />
+              {tool}
+            </span>
           ))}
         </div>
         <span className="sr-only">{technologyMarquee.join(", ")}</span>
@@ -303,7 +299,7 @@ export default async function HomePage() {
             title="A clear path from idea to launch."
             description="The details vary by project. The collaboration stays transparent."
           />
-          <Reveal className="process-grid">
+          <div className="process-grid">
             {processSteps.map((step) => (
               <article className="process-step" key={step.number}>
                 <span className="process-number">{step.number}</span>
@@ -311,7 +307,7 @@ export default async function HomePage() {
                 <p>{step.description}</p>
               </article>
             ))}
-          </Reveal>
+          </div>
         </div>
       </Section>
 

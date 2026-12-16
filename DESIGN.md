@@ -114,7 +114,7 @@ The visual story moves from a clear promise to services, honest project evidence
 - Emerald and cyan signal actions and featured pricing; amber is reserved for popular-price badges.
 - Outfit headlines, Plus Jakarta Sans body copy, Instrument Serif accents, and JetBrains Mono for real code.
 - Code and data styling appears only where it carries real meaning.
-- A subtle grain texture and one soft emerald glow behind the home hero; no decorative grid or extra ambient gradients.
+- A subtle grain texture and one slow-breathing emerald glow behind the home hero; no decorative grid or extra ambient gradients.
 
 ## Colors
 
@@ -167,13 +167,13 @@ The palette pairs deep neutral surfaces with a clear emerald-to-cyan signal, kee
 
 ## Layout
 
-Content sits in a centered, maximum-width column. An 8px spacing base and 96–160px desktop section rhythm provide generous separation; mobile section padding stays within 64–96px. Cards use 12-column bento compositions on wide screens, simplifying to two columns and then one as space narrows.
+Content sits in a centered, maximum-width column. An 8px spacing base and 96–160px desktop section rhythm provide generous separation; mobile section padding stays within 64–96px. Cards use 12-column bento compositions on wide screens, simplifying to two columns and then one as space narrows. The technology toolkit is a static, wrapping strip so its content stays available without continuous movement.
 
 The home hero uses a two-column composition on wide screens: the statement and actions lead on the left, while an illustrative workflow preview sits on the right. It collapses to a single column on tablet and mobile. Service and reason cards use deliberately varied spans rather than identical tiles; the navigation becomes an accessible menu on smaller screens. Responsive breakpoints are 1080px, 820px, 640px, and 380px.
 
 ## Elevation & Depth
 
-Depth comes primarily from tonal surface changes and fine borders. The hero glow is the only atmospheric blur; offset neutral shadows distinguish the code preview and focused surfaces. Focus is explicit and keyboard-visible, and reduced-motion preferences remove nonessential animation and scrolling movement.
+Depth comes primarily from tonal surface changes and fine borders. The hero glow is the only atmospheric blur; offset neutral shadows distinguish the code preview and focused surfaces. Its 22-second opacity-and-scale breath is the only continuous ambient motion. Hover lifts are limited to fine pointers, while touch keeps native scrolling and unanimated hover states. Lenis smooths wheel and anchor scrolling only when reduced motion is not requested; reduced-motion preferences keep the glow static and scrolling native. The brief logo mark entrance remains reduced-motion-aware.
 
 ## Shapes
 
@@ -226,6 +226,7 @@ Corners are softly rounded rather than pill-shaped. Buttons and navigation contr
 - **Do** label illustrative interface material clearly and distinguish it from verified project work.
 - **Do** preserve the honest project empty state until real case studies are available.
 - **Do** keep focus states, responsive layouts, and reduced-motion behavior intact.
+- **Do** keep touch scrolling native and restrict hover-driven lifts to fine pointers.
 
 ### Don't:
 
@@ -233,3 +234,4 @@ Corners are softly rounded rather than pill-shaped. Buttons and navigation contr
 - **Don't** use amber as a general-purpose accent or status color.
 - **Don't** apply monospace to ordinary copy or use gradients as decorative text treatment.
 - **Don't** add glow or blur effects that compete with the content.
+- **Don't** animate every section into view or smooth scroll for visitors who request reduced motion.
