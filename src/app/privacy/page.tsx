@@ -50,10 +50,7 @@ export default function PrivacyPage() {
         </p>
 
         <h2>Contact</h2>
-        <p>
-          Privacy questions can be sent to {site.email}. This contact address will be
-          updated when Kim supplies a verified email.
-        </p>
+        <p>Privacy questions can be sent to {site.email}.</p>
       </div>
     </div>
   );

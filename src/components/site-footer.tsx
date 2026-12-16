@@ -72,11 +72,7 @@ export function SiteFooter() {
               {item.label}
             </a>
           ))}
-          {site.email.includes(".TODO") ? (
-            <span className="footer-email-pending">Email address to be confirmed</span>
-          ) : (
-            <a href={`mailto:${site.email}`}>{site.email}</a>
-          )}
+          <a href={`mailto:${site.email}`}>{site.email}</a>
         </div>
       </div>
 

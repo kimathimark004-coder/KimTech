@@ -26,7 +26,7 @@ export function StructuredData() {
       name: site.name,
       description: site.description,
       url: site.url,
-      email: site.email.includes(".TODO") ? undefined : site.email,
+      email: site.email,
       areaServed: {
         "@type": "Country",
         name: "Kenya",

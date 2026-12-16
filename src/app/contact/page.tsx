@@ -55,28 +55,16 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 </span>
                 <ArrowUpRight size={16} aria-hidden="true" />
               </a>
-              {site.email.includes(".TODO") ? (
-                <div className="shortcut-card shortcut-card-static">
-                  <span className="shortcut-icon">
-                    <Mail size={18} aria-hidden="true" />
-                  </span>
-                  <span>
-                    <strong>Email address</strong>
-                    <small>Kim will add a verified contact email soon.</small>
-                  </span>
-                </div>
-              ) : (
-                <a className="shortcut-card" href={`mailto:${site.email}`}>
-                  <span className="shortcut-icon">
-                    <Mail size={18} aria-hidden="true" />
-                  </span>
-                  <span>
-                    <strong>Email</strong>
-                    <small>{site.email}</small>
-                  </span>
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
-              )}
+              <a className="shortcut-card" href={`mailto:${site.email}`}>
+                <span className="shortcut-icon">
+                  <Mail size={18} aria-hidden="true" />
+                </span>
+                <span>
+                  <strong>Email</strong>
+                  <small>{site.email}</small>
+                </span>
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
             </div>
             <div className="contact-meta-list">
               <p>

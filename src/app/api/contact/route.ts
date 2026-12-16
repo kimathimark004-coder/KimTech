@@ -69,17 +69,16 @@ export async function POST(request: NextRequest) {
     UPSTASH_REDIS_REST_URL,
     UPSTASH_REDIS_REST_TOKEN,
     RESEND_API_KEY,
-    RESEND_FROM_EMAIL,
-    CONTACT_EMAIL,
+    CONTACT_FROM_EMAIL,
+    CONTACT_TO_EMAIL,
   } = process.env;
 
   if (
     !UPSTASH_REDIS_REST_URL ||
     !UPSTASH_REDIS_REST_TOKEN ||
     !RESEND_API_KEY ||
-    !RESEND_FROM_EMAIL ||
-    !CONTACT_EMAIL ||
-    CONTACT_EMAIL.includes(".TODO")
+    !CONTACT_FROM_EMAIL ||
+    !CONTACT_TO_EMAIL
   ) {
     return NextResponse.json(
       {
@@ -142,8 +141,8 @@ export async function POST(request: NextRequest) {
 
   try {
     const { error } = await resend.emails.send({
-      from: RESEND_FROM_EMAIL,
-      to: CONTACT_EMAIL,
+      from: CONTACT_FROM_EMAIL,
+      to: CONTACT_TO_EMAIL,
       replyTo: email,
       subject: "New KimTech project inquiry",
       text: [

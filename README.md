@@ -54,8 +54,8 @@ entries are generated from the MDX content automatically.
 - Self-hosted font definitions and fallback stacks: `src/lib/fonts.ts`.
 
 Set social URLs only when the profiles are ready to be public; empty values
-stay hidden. The contact email placeholder, final domain, portrait, CV,
-projects, and testimonials still need Kim’s confirmation.
+stay hidden. The final domain, portrait, CV, projects, and testimonials still
+need Kim’s confirmation.
 
 ## Environment variables
 
@@ -66,7 +66,21 @@ secrets configure Resend and Upstash; never prefix secrets with
 
 The contact API validates input with Zod, rejects honeypot submissions, limits
 requests to five per IP per ten minutes with Upstash, and sends email through
-Resend. Both services must be configured for production contact delivery.
+Resend. Set `CONTACT_TO_EMAIL` to the inbox that receives inquiries and
+`CONTACT_FROM_EMAIL` to a verified Resend sender. Both services must be
+configured for production contact delivery.
+
+## Switching to a domain email
+
+1. Verify the sending domain with Resend and choose a sender address on that
+   domain.
+2. Update `NEXT_PUBLIC_CONTACT_EMAIL` (the public mail link),
+   `CONTACT_TO_EMAIL` (the inquiry inbox), and `CONTACT_FROM_EMAIL` (the
+   verified sender) in the deployment environment. Update `.env.local` the
+   same way for local testing.
+3. Redeploy so the public contact links, structured data, and form delivery
+   all use the updated addresses. No component or page edits are needed.
+4. Send a test inquiry and confirm it arrives at the configured inbox.
 
 ## Quality checks
 
@@ -83,8 +97,8 @@ npm run build
    settings.
 2. Add all production environment variables from `.env.example`. Verify the
    Resend sender domain and provision Upstash Redis.
-3. Set `NEXT_PUBLIC_SITE_URL` to the final HTTPS domain and replace the
-   `hello@kimtech.TODO` contact placeholder.
+3. Set `NEXT_PUBLIC_SITE_URL` to the final HTTPS domain and configure the
+   three contact email environment variables.
 4. Add the custom domain in Vercel and update DNS records at the domain
    registrar.
 5. Deploy, submit a test inquiry, and verify the WhatsApp link, metadata,

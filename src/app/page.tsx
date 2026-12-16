@@ -450,28 +450,16 @@ export default async function HomePage() {
                 </span>
                 <ArrowUpRight size={16} aria-hidden="true" />
               </a>
-              {site.email.includes(".TODO") ? (
-                <div className="shortcut-card shortcut-card-static">
-                  <span className="shortcut-icon">
-                    <ArrowUpRight size={18} aria-hidden="true" />
-                  </span>
-                  <span>
-                    <strong>Email</strong>
-                    <small>Contact address to be confirmed</small>
-                  </span>
-                </div>
-              ) : (
-                <a className="shortcut-card" href={`mailto:${site.email}`}>
-                  <span className="shortcut-icon">
-                    <ArrowUpRight size={18} aria-hidden="true" />
-                  </span>
-                  <span>
-                    <strong>Email</strong>
-                    <small>{site.email}</small>
-                  </span>
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
-              )}
+              <a className="shortcut-card" href={`mailto:${site.email}`}>
+                <span className="shortcut-icon">
+                  <ArrowUpRight size={18} aria-hidden="true" />
+                </span>
+                <span>
+                  <strong>Email</strong>
+                  <small>{site.email}</small>
+                </span>
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
             </div>
             <div className="expectations-box">
               <h3>What to expect</h3>

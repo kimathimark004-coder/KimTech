@@ -10,7 +10,8 @@ export const site = {
   location: "Nairobi, Kenya",
   availability: "Available for new projects",
   responseTime: "Within 1 business day",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@kimtech.TODO",
+  email:
+    process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "techkimsolutions.ke@gmail.com",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "254700276610",
   githubUsername: process.env.NEXT_PUBLIC_GITHUB_USERNAME ?? "",
   url: configuredSiteUrl || vercelUrl || "https://kimtech.example",

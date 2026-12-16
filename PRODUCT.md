@@ -27,7 +27,7 @@ Visitors may be evaluating services, comparing project budgets, checking technic
 - The project portfolio is designed to grow by adding project content and images; no real project case studies are available yet.
 - Pricing is stated in Kenyan shillings (KES) and is editable as structured data.
 - Contact options include email and WhatsApp. The supplied WhatsApp number is `254700276610`.
-- The contact email, final domain, social URLs, photo, CV, real projects, and testimonials have not yet been supplied; keep these as explicit placeholders or hidden content.
+- The contact email is configured centrally through environment variables. The final domain, social URLs, photo, CV, real projects, and testimonials have not yet been supplied; keep these as explicit placeholders or hidden content.
 - A real contact email-delivery provider and its secrets must be configured through environment variables before email delivery can work.
 - Requested routes include home, services, projects and project detail, pricing, about, contact, privacy, terms, and a custom 404.
 
