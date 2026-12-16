@@ -1,7 +1,6 @@
 "use client";
 
 import { ReactLenis } from "lenis/react";
-import { MotionConfig } from "motion/react";
 import { useEffect, useState, type ReactNode } from "react";
 
 export function ClientEnhancements({ children }: { children: ReactNode }) {
@@ -24,24 +23,20 @@ export function ClientEnhancements({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  return (
-    <MotionConfig reducedMotion="user">
-      {smoothScrollEnabled ? (
-        <ReactLenis
-          root
-          options={{
-            anchors: true,
-            lerp: 0.1,
-            respectReducedMotion: true,
-            smoothWheel: true,
-            syncTouch: false,
-          }}
-        >
-          {children}
-        </ReactLenis>
-      ) : (
-        children
-      )}
-    </MotionConfig>
+  return smoothScrollEnabled ? (
+    <ReactLenis
+      root
+      options={{
+        anchors: true,
+        lerp: 0.1,
+        respectReducedMotion: true,
+        smoothWheel: true,
+        syncTouch: false,
+      }}
+    >
+      {children}
+    </ReactLenis>
+  ) : (
+    children
   );
 }

@@ -11,7 +11,6 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
-import { AmbientGlow } from "@/components/ambient-glow";
 import { FaqList } from "@/components/faq-list";
 import { PricingCards } from "@/components/pricing-cards";
 import { ProjectGrid } from "@/components/project-grid";
@@ -80,7 +79,7 @@ export default async function HomePage() {
   return (
     <>
       <section className="hero-section">
-        <AmbientGlow />
+        <div className="hero-glow" aria-hidden="true" />
         <Container className="hero-layout">
           <div className="hero-copy">
             <p className="hero-eyebrow">

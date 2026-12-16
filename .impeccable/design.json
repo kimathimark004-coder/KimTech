@@ -169,7 +169,7 @@
       {
         "name": "reduced-motion",
         "value": "prefers-reduced-motion: reduce",
-        "purpose": "Keep the hero glow static, use native scrolling, and remove nonessential CSS and Motion movement."
+        "purpose": "Keep the hero glow static, use native scrolling, and remove nonessential movement."
       }
     ],
     "breakpoints": [

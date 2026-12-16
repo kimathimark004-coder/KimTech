@@ -416,6 +416,20 @@ img {
   );
   filter: blur(72px);
   pointer-events: none;
+  animation: hero-glow-breath 22s ease-in-out infinite alternate;
+  opacity: 0.62;
+}
+
+@keyframes hero-glow-breath {
+  from {
+    opacity: 0.62;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0.82;
+    transform: scale(1.045);
+  }
 }
 
 .hero-layout {
@@ -3023,5 +3037,11 @@ a.shortcut-card:hover {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .hero-glow {
+    animation: none;
+    opacity: 0.72;
+    transform: none;
   }
 }
