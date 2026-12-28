@@ -198,13 +198,19 @@ export default async function HomePage() {
         <div className="container">
           <p className="marquee-label">Tools for thoughtful digital work</p>
         </div>
-        <div className="marquee-track" aria-hidden="true">
-          {technologyMarquee.map((tool) => (
-            <span className="marquee-item" key={tool}>
-              <span className="marquee-mark" />
-              {tool}
-            </span>
-          ))}
+        <div className="marquee-viewport" aria-hidden="true">
+          <div className="marquee-track">
+            {[0, 1].map((group) => (
+              <div className="marquee-group" key={group}>
+                {technologyMarquee.map((tool) => (
+                  <span className="marquee-item" key={`${group}-${tool}`}>
+                    <span className="marquee-mark" />
+                    {tool}
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
         <span className="sr-only">{technologyMarquee.join(", ")}</span>
       </section>

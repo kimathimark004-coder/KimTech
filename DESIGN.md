@@ -1,11 +1,17 @@
 ---
 name: KimTech Portfolio
-description: I build systems that grow businesses.
+description: I build systems that grow businesses across light, dark, and system themes.
 colors:
   page-near-black: "#08090a"
   surface: "#0e1012"
   surface-raised: "#14171a"
   surface-hover: "#191c20"
+  page-warm-cream: "#f7f4ec"
+  light-surface: "#efede5"
+  light-surface-raised: "#fffdf6"
+  light-ink: "#0e1012"
+  light-growth-emerald: "#087650"
+  light-signal-cyan: "#087e91"
   line: "rgba(242, 239, 230, 0.08)"
   line-strong: "rgba(242, 239, 230, 0.16)"
   ink: "#f2efe6"
@@ -104,21 +110,22 @@ components:
 
 **Creative North Star: "The Proof-First Studio"**
 
-KimTech is a personal portfolio for clear capability and verifiable work. A warm near-black canvas, generous spacing, and editorial typography let the work and its context lead; a restrained emerald-to-cyan signal marks action and selected pricing without turning the site into a dashboard.
+KimTech is a personal portfolio for clear capability and verifiable work. A warm near-black or warm-cream canvas, generous spacing, and editorial typography let the work and its context lead; a restrained emerald-to-cyan signal marks action and selected pricing without turning the site into a dashboard. Visitors can choose light, dark, or follow their system preference; theme changes preserve the same hierarchy and component contrast.
 
 The visual story moves from a clear promise to services, honest project evidence, working process, transparent starting points, and a direct invitation to collaborate. The illustrated code preview is explicitly labeled, and empty project or testimonial states remain honest until real material is available.
 
 **Key Characteristics:**
 
-- Warm-cream text on a near-black foundation, with flat charcoal surfaces and fine neutral borders.
+- Warm-cream text on near-black in dark mode; near-black text on warm cream in light mode, with flat surfaces and fine neutral borders in both.
 - Emerald and cyan signal actions and featured pricing; amber is reserved for popular-price badges.
 - Outfit headlines, Plus Jakarta Sans body copy, Instrument Serif accents, and JetBrains Mono for real code.
 - Code and data styling appears only where it carries real meaning.
 - A subtle grain texture and one slow-breathing emerald glow behind the home hero; no decorative grid or extra ambient gradients.
+- The tool strip moves continuously at a restrained pace, pauses on fine-pointer hover, and becomes a static wrap when reduced motion is requested.
 
 ## Colors
 
-The palette pairs deep neutral surfaces with a clear emerald-to-cyan signal, keeping amber distinct for pricing emphasis.
+The palette pairs deep neutral surfaces or warm-cream light surfaces with a clear emerald-to-cyan signal, keeping amber distinct for pricing emphasis. Theme variants share semantic tokens so the same interface stays legible without changing its layout.
 
 ### Primary
 
@@ -136,6 +143,8 @@ The palette pairs deep neutral surfaces with a clear emerald-to-cyan signal, kee
 
 - **Near-black**: `#08090a`; **Charcoal Surface**: `#0e1012`; **Raised Surface**: `#14171a`.
 - **Warm Cream**: `#f2efe6`; use tinted alpha variants for secondary text and fine borders.
+- **Light Canvas**: `#f7f4ec`; **Light Surface**: `#efede5`; **Light Raised Surface**: `#fffdf6`.
+- **Light Primary Ink**: `#0e1012`; **Light Emerald**: `#087650`; **Light Cyan**: `#087e91`.
 - **Soft Ink** and **Primary Ink**: supporting text and high-priority text.
 - **Quiet Line** and **Strong Line**: cream at 8% and 16% opacity for separators and controls.
 
@@ -167,13 +176,13 @@ The palette pairs deep neutral surfaces with a clear emerald-to-cyan signal, kee
 
 ## Layout
 
-Content sits in a centered, maximum-width column. An 8px spacing base and 96–160px desktop section rhythm provide generous separation; mobile section padding stays within 64–96px. Cards use 12-column bento compositions on wide screens, simplifying to two columns and then one as space narrows. The technology toolkit is a static, wrapping strip so its content stays available without continuous movement.
+Content sits in a centered, maximum-width column. An 8px spacing base and 96–160px desktop section rhythm provide generous separation; mobile section padding stays within 64–96px. Cards use 12-column bento compositions on wide screens, simplifying to two columns and then one as space narrows. The technology toolkit is a continuous horizontal strip that pauses on hover and becomes a static wrapping list for reduced-motion preferences.
 
 The home hero uses a two-column composition on wide screens: the statement and actions lead on the left, while an illustrative workflow preview sits on the right. It collapses to a single column on tablet and mobile. Service and reason cards use deliberately varied spans rather than identical tiles; the navigation becomes an accessible menu on smaller screens. Responsive breakpoints are 1080px, 820px, 640px, and 380px.
 
 ## Elevation & Depth
 
-Depth comes primarily from tonal surface changes and fine borders. The hero glow is the only atmospheric blur; offset neutral shadows distinguish the code preview and focused surfaces. Its 22-second opacity-and-scale breath is the only continuous ambient motion. Hover lifts are limited to fine pointers, while touch keeps native scrolling and unanimated hover states. Lenis smooths wheel and anchor scrolling only when reduced motion is not requested; reduced-motion preferences keep the glow static and scrolling native. The brief logo mark entrance remains reduced-motion-aware.
+Depth comes primarily from tonal surface changes and fine borders. The hero glow is the only atmospheric blur; offset neutral shadows distinguish the code preview and focused surfaces. Its 22-second opacity-and-scale breath is the only continuous ambient motion beyond the technology strip. The strip pauses on fine-pointer hover and is static when reduced motion is requested. Hover lifts are limited to fine pointers, while touch keeps native scrolling and unanimated hover states. Lenis smooths wheel and anchor scrolling only when reduced motion is not requested; reduced-motion preferences keep the glow static and scrolling native. The brief logo mark entrance remains reduced-motion-aware.
 
 ## Shapes
 
@@ -184,7 +193,7 @@ Corners are softly rounded rather than pill-shaped. Buttons and navigation contr
 ### Buttons
 
 - **Character:** compact, confident actions with clear primary/secondary contrast.
-- **Primary:** emerald-to-cyan gradient, dark text, comfortable horizontal padding, and a neutral offset shadow.
+- **Primary:** emerald-to-cyan gradient, theme-appropriate high-contrast text, comfortable horizontal padding, and a neutral offset shadow.
 - **Secondary:** quiet translucent fill and a strong neutral border; hover introduces a restrained emerald tint.
 - **Hover / Focus:** slight upward movement for enabled buttons; preserve the shared cyan keyboard focus outline.
 - **Small:** reduce height and padding for navigation and dense card actions.
@@ -197,21 +206,22 @@ Corners are softly rounded rather than pill-shaped. Buttons and navigation contr
 ### Cards / Containers
 
 - **Corner Style:** soft medium rounding with a thin quiet border.
-- **Background:** flat charcoal surface; hoverable cards lift slightly and use a raised surface.
+- **Background:** flat theme-aware neutral surface; hoverable cards lift slightly and use a raised surface.
 - **Shadow Strategy:** mostly flat at rest; a soft shadow appears on hover or on prominent panels.
 - **Internal Padding:** compact in dense service cards and more generous in primary project and contact panels.
 
 ### Inputs / Fields
 
-- **Style:** dark inset field, quiet border, readable light text, and compact rounding.
+- **Style:** theme-aware inset field, quiet border, readable text, and compact rounding.
 - **Focus:** shift the border toward emerald and brighten the field surface; keep the global focus indicator visible.
 - **Error / Disabled:** use explicit form status messaging and preserve the submit button's disabled/loading state.
 
 ### Navigation
 
-- **Style:** sticky near-black header with muted links and an understated brand mark.
+- **Style:** sticky theme-aware header with muted links and an understated brand mark.
 - **States:** active and hovered links move to primary ink; the call to action remains visually distinct.
 - **Mobile:** replace desktop links with a keyboard-accessible menu panel beneath the header.
+- **Theme:** a native, keyboard-operable Light / Dark / System selector uses the shared semantic tokens without changing layout or content hierarchy.
 
 ### Workflow Preview
 
@@ -227,6 +237,7 @@ Corners are softly rounded rather than pill-shaped. Buttons and navigation contr
 - **Do** preserve the honest project empty state until real case studies are available.
 - **Do** keep focus states, responsive layouts, and reduced-motion behavior intact.
 - **Do** keep touch scrolling native and restrict hover-driven lifts to fine pointers.
+- **Do** preserve readable surfaces, accent contrast, and focus visibility in both themes.
 
 ### Don't:
 
@@ -235,3 +246,4 @@ Corners are softly rounded rather than pill-shaped. Buttons and navigation contr
 - **Don't** apply monospace to ordinary copy or use gradients as decorative text treatment.
 - **Don't** add glow or blur effects that compete with the content.
 - **Don't** animate every section into view or smooth scroll for visitors who request reduced motion.
+- **Don't** let the technology marquee move for visitors who request reduced motion.

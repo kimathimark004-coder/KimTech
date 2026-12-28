@@ -6,6 +6,7 @@ import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { navigation, site } from "@data/site";
 import { Logo } from "@/components/logo";
+import { ThemeControl } from "@/components/theme-control";
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -48,6 +49,8 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
+
+        <ThemeControl />
 
         <Link className="button button-small button-primary header-cta" href="/contact">
           Start a Project
