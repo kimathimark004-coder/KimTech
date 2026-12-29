@@ -6,7 +6,7 @@ import { getProjects } from "@/lib/projects";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Explore KimTech projects and case studies as they are published. No placeholder projects are shown.",
+    "Explore KimTech case studies as real, verified builds are completed and approved for publishing.",
 };
 
 export default async function ProjectsPage() {
@@ -24,14 +24,19 @@ export default async function ProjectsPage() {
           </p>
         </div>
       </section>
+
       <section className="section-block projects-page-section">
         <div className="container">
           <SectionHeading
-            title={projects.length ? "Explore the case studies." : "Work in progress."}
+            title={
+              projects.length
+                ? "Explore the case studies."
+                : "What this portfolio covers."
+            }
             description={
               projects.length
                 ? "Search by project name, category, or technology."
-                : "My first case studies are on the way. Want to be one of them? Start a project."
+                : "Case studies are added only when real builds are finished and approved for sharing."
             }
           />
           <ProjectGrid projects={projects} />

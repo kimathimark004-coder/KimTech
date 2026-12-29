@@ -10,11 +10,6 @@ const companyLinks = [
   { label: "Pricing", href: "/pricing" },
 ];
 
-const startLinks = [
-  { label: "Start a project", href: "/contact" },
-  { label: "WhatsApp", href: getWhatsAppUrl() },
-];
-
 const socials = [
   { label: "GitHub", href: site.socials.github, icon: CodeXml },
   { label: "LinkedIn", href: site.socials.linkedin, icon: BriefcaseBusiness },
@@ -62,16 +57,10 @@ export function SiteFooter() {
 
         <div className="footer-link-group">
           <h2>Get started</h2>
-          {startLinks.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              target={item.href.startsWith("http") ? "_blank" : undefined}
-              rel={item.href.startsWith("http") ? "noreferrer" : undefined}
-            >
-              {item.label}
-            </a>
-          ))}
+          <Link href="/contact">Start a project</Link>
+          <a href={getWhatsAppUrl()} target="_blank" rel="noreferrer">
+            WhatsApp
+          </a>
           <a href={`mailto:${site.email}`}>{site.email}</a>
         </div>
       </div>

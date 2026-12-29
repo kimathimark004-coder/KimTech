@@ -42,6 +42,16 @@ export function PricingCards({
               ))}
             </ul>
             {plan.disclaimer && <p className="price-disclaimer">{plan.disclaimer}</p>}
+            {!compact && plan.scopeNotes && plan.scopeNotes.length > 0 && (
+              <details className="price-scope-details">
+                <summary>Scope &amp; third-party notes</summary>
+                <ul>
+                  {plan.scopeNotes.map((note) => (
+                    <li key={note}>{note}</li>
+                  ))}
+                </ul>
+              </details>
+            )}
             <ButtonLink
               className="price-action"
               variant={plan.popular ? "primary" : "secondary"}

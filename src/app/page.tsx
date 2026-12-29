@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { FaqList } from "@/components/faq-list";
+import { Logo } from "@/components/logo";
 import { PricingCards } from "@/components/pricing-cards";
 import { ProjectGrid } from "@/components/project-grid";
 import { SectionHeading } from "@/components/section-heading";
@@ -268,12 +269,12 @@ export default async function HomePage() {
             emptyTitle={
               projects.length
                 ? "No featured case studies yet."
-                : "Case studies are on the way."
+                : "Verified case studies are being prepared."
             }
             emptyDescription={
               projects.length
                 ? "The portfolio will highlight selected work here as case studies are prepared."
-                : "Want to be one of them? Let’s plan a real project worth sharing."
+                : "Only real, completed builds are published here. Browse the focus areas or start a project conversation."
             }
           />
         </div>
@@ -343,7 +344,7 @@ export default async function HomePage() {
       </section>
 
       {testimonials.length > 0 && (
-        <section className="section-block section-tinted" id="testimonials">
+        <section className="section-block" id="testimonials">
           <div className="container">
             <SectionHeading title="Kind words from collaborators." />
             <div className="testimonial-grid">
@@ -401,8 +402,14 @@ export default async function HomePage() {
 
       <section className="section-block about-preview" id="about">
         <div className="container about-layout">
-          <div className="about-visual" aria-hidden="true">
-            <div className="about-initial">K</div>
+          <div className="about-visual is-brand-frame" aria-hidden="true">
+            <div className="about-brand-stage">
+              <div className="about-brand-grid" />
+              <div className="about-brand-mark-wrap">
+                <Logo variant="mark-only" className="about-brand-mark" />
+                <span className="about-brand-label">KimTech · Studio</span>
+              </div>
+            </div>
             <div className="about-visual-caption">
               <span className="status-dot" />
               Building from Nairobi

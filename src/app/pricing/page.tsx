@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { FaqList } from "@/components/faq-list";
 import { PricingCards } from "@/components/pricing-cards";
-import { customScope, pricingGroups } from "@data/pricing";
+import { customScope, pricingClarityNotes, pricingGroups } from "@data/pricing";
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -27,11 +27,22 @@ export default function PricingPage() {
           </p>
         </div>
       </section>
+
       <section className="section-block pricing-page-section">
         <div className="container">
           {pricingGroups.map((group) => (
             <PricingCards group={group} key={group.title} />
           ))}
+
+          <div className="pricing-clarity-grid" aria-label="Commercial scope notes">
+            {pricingClarityNotes.map((note) => (
+              <div className="pricing-clarity-card" key={note.title}>
+                <h3>{note.title}</h3>
+                <p>{note.description}</p>
+              </div>
+            ))}
+          </div>
+
           <div className="custom-scope-banner">
             <div>
               <h2>{customScope.title}</h2>
@@ -47,6 +58,7 @@ export default function PricingPage() {
           </p>
         </div>
       </section>
+
       <section className="section-block section-tinted">
         <div className="container">
           <FaqList />

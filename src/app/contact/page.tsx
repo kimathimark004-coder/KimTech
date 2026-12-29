@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Clock3, Mail, MapPin, MessageCircle } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
+import { sanitizeContactInterest } from "@/lib/contact-schema";
 import { getWhatsAppUrl, site } from "@data/site";
 
 export const metadata: Metadata = {
@@ -16,8 +17,8 @@ type ContactPageProps = {
 
 export default async function ContactPage({ searchParams }: ContactPageProps) {
   const { service, plan } = await searchParams;
-  const interest = service ?? plan ?? "";
-  const safeInterest = interest.length <= 120 ? interest : "";
+  const matchedInterest = sanitizeContactInterest(service, plan);
+  const safeInterest = matchedInterest?.value ?? "";
 
   return (
     <div className="page-shell">
@@ -31,6 +32,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
           </p>
         </div>
       </section>
+
       <section className="section-block contact-page-section">
         <div className="container contact-layout">
           <aside className="contact-copy">
@@ -85,13 +87,16 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
               </ol>
             </div>
           </aside>
+
           <div className="contact-form-panel">
             <div className="contact-form-heading">
               <span className="form-step">PROJECT BRIEF</span>
               <h2>Share the details.</h2>
               <p>
-                {safeInterest
-                  ? `Tell me a little more about your ${safeInterest.toLowerCase()} project.`
+                {matchedInterest
+                  ? matchedInterest.kind === "plan"
+                    ? `Tell me a little more about the ${safeInterest} package.`
+                    : `Tell me a little more about your ${safeInterest.toLowerCase()} project.`
                   : "A few details help me prepare for our first conversation."}
               </p>
             </div>

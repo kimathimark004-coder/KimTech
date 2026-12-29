@@ -2,7 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Search } from "lucide-react";
+import {
+  ArrowUpRight,
+  Blocks,
+  Bot,
+  Globe,
+  Layers,
+  Search,
+  Sparkles,
+} from "lucide-react";
 import { useMemo, useState } from "react";
 import type { Project } from "@/lib/projects";
 
@@ -12,6 +20,36 @@ const categories = [
   { value: "bots", label: "Bots & systems" },
   { value: "web3", label: "Web3" },
   { value: "ecommerce", label: "E-commerce" },
+] as const;
+
+const focusAreas = [
+  {
+    icon: Globe,
+    title: "Website development",
+    description:
+      "Responsive business websites, landing pages, and e-commerce storefronts.",
+  },
+  {
+    icon: Bot,
+    title: "Business automation",
+    description: "Workflow integrations, WhatsApp assistants, and n8n automations.",
+  },
+  {
+    icon: Sparkles,
+    title: "AI-powered applications",
+    description: "Practical chat assistants, knowledge bases, and smart routing tools.",
+  },
+  {
+    icon: Layers,
+    title: "Digital business systems",
+    description: "Dashboards, booking flows, and tailored web applications.",
+  },
+  {
+    icon: Blocks,
+    title: "Blockchain integrations",
+    description:
+      "Wallet experiences, smart-contract interfaces, and on-chain workflows.",
+  },
 ] as const;
 
 export function ProjectGrid({
@@ -63,25 +101,46 @@ export function ProjectGrid({
   if (projects.length === 0) {
     return (
       <div className={`empty-projects${featuredOnly ? " empty-projects-home" : ""}`}>
-        <div>
-          <p className="empty-kicker">The portfolio is taking shape</p>
+        <div className="empty-projects-lead">
+          <p className="empty-kicker">Case study archive</p>
           <h3>
             {emptyTitle ??
               (featuredOnly
-                ? "Case studies are on the way."
-                : "My first case studies are on the way.")}
+                ? "Verified case studies are being prepared."
+                : "Real project write-ups are published here as work ships.")}
           </h3>
           <p>
             {emptyDescription ??
-              "Want to be one of them? Let’s plan a real project worth sharing."}
+              "Only completed, approved builds appear in this archive—no placeholder clients or invented metrics. Explore the core areas below, or get in touch to discuss your own build."}
           </p>
-          <Link className="text-link" href="/contact">
-            Start a project <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
+          <div className="empty-projects-actions">
+            <Link className="button button-primary button-small" href="/contact">
+              Start a project <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+            <Link className="text-link" href="/services">
+              Explore services <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
-        <span className="empty-code-mark" aria-hidden="true">
-          0 projects published
-        </span>
+
+        <ul
+          className="empty-focus-list"
+          aria-label="Types of work featured in this portfolio"
+        >
+          {(featuredOnly ? focusAreas.slice(0, 3) : focusAreas).map(
+            ({ icon: Icon, title, description }) => (
+              <li key={title}>
+                <span className="empty-focus-icon" aria-hidden="true">
+                  <Icon size={16} />
+                </span>
+                <div>
+                  <strong>{title}</strong>
+                  <span>{description}</span>
+                </div>
+              </li>
+            ),
+          )}
+        </ul>
       </div>
     );
   }
@@ -129,6 +188,7 @@ export function ProjectGrid({
           </label>
         </div>
       )}
+
       {visibleProjects.length === 0 ? (
         <div className="filter-empty">
           <p>No projects match those filters yet.</p>
