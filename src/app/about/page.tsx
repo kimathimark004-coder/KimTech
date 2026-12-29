@@ -11,6 +11,26 @@ export const metadata: Metadata = {
   title: "About Kim",
   description:
     "Learn about KimTech, Kim’s practical approach to building websites and systems for businesses in Nairobi and beyond.",
+  openGraph: {
+    title: `About Kim | ${site.name}`,
+    description:
+      "Nairobi-based developer building clear, dependable websites, automations, and digital systems for businesses.",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `${site.name} — I build systems that grow businesses.`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image"],
+    title: `About Kim | ${site.name}`,
+    description:
+      "Nairobi-based developer building clear, dependable websites, automations, and digital systems for businesses.",
+  },
 };
 
 function findPortraitPath(): string | null {

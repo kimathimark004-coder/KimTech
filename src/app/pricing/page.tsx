@@ -4,11 +4,32 @@ import { ArrowRight } from "lucide-react";
 import { FaqList } from "@/components/faq-list";
 import { PricingCards } from "@/components/pricing-cards";
 import { customScope, pricingClarityNotes, pricingGroups } from "@data/pricing";
+import { site } from "@data/site";
 
 export const metadata: Metadata = {
   title: "Pricing",
   description:
     "Transparent starting prices for websites, automations, and digital systems. All packages are priced in Kenyan shillings.",
+  openGraph: {
+    title: `Pricing | ${site.name}`,
+    description:
+      "Starting packages in KES for websites, e-commerce, customer service bots, automation workflows, and custom builds.",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `${site.name} — I build systems that grow businesses.`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image"],
+    title: `Pricing | ${site.name}`,
+    description:
+      "Starting packages in KES for websites, e-commerce, customer service bots, automation workflows, and custom builds.",
+  },
 };
 
 export default function PricingPage() {
@@ -61,7 +82,11 @@ export default function PricingPage() {
 
       <section className="section-block section-tinted">
         <div className="container">
-          <FaqList />
+          <FaqList
+            grouped
+            title="Pricing, process, and technical questions."
+            description="Clear answers grounded in how projects are scoped, delivered, and handed over."
+          />
         </div>
       </section>
     </div>

@@ -1,12 +1,34 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
+import { FaqList } from "@/components/faq-list";
 import { services } from "@data/services";
+import { site } from "@data/site";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
     "Website development, automation, e-commerce, blockchain integration, and ongoing optimization for businesses.",
+  openGraph: {
+    title: `Services | ${site.name}`,
+    description:
+      "Website development, workflow automation, AI assistants, e-commerce, and digital systems tailored to business needs.",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `${site.name} — I build systems that grow businesses.`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image"],
+    title: `Services | ${site.name}`,
+    description:
+      "Website development, workflow automation, AI assistants, e-commerce, and digital systems tailored to business needs.",
+  },
 };
 
 export default function ServicesPage() {
@@ -22,6 +44,7 @@ export default function ServicesPage() {
           </p>
         </div>
       </section>
+
       <section className="section-block">
         <div className="container">
           <div className="service-detail-list">
@@ -50,6 +73,18 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+
+      <section className="section-block section-tinted">
+        <div className="container">
+          <FaqList
+            grouped
+            categories={["working", "web", "automation"]}
+            title="Common questions about working together."
+            description="Practical answers covering process, websites, and automation before you reach out."
+          />
+        </div>
+      </section>
+
       <section className="cta-band-section">
         <div className="container cta-band">
           <div>

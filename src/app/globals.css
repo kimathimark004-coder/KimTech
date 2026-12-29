@@ -3540,3 +3540,303 @@ a.shortcut-card:hover {
     min-height: 34px;
   }
 }
+
+/* Brand experience enhancements: business outcomes section */
+.outcomes-section {
+  background: var(--page);
+}
+
+.outcomes-header {
+  max-width: 680px;
+  margin-bottom: clamp(32px, 4.5vw, 48px);
+}
+
+.outcomes-header h2 {
+  margin: 0;
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  font-weight: 550;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.outcomes-header > p:last-child {
+  max-width: 60ch;
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.outcomes-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.outcome-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: border-color 180ms ease;
+}
+
+.outcome-card:nth-child(-n + 3) {
+  grid-column: span 2;
+}
+
+.outcome-card:nth-child(n + 4) {
+  grid-column: span 3;
+}
+
+.outcome-card:hover {
+  border-color: var(--line-strong);
+}
+
+.outcome-number {
+  color: var(--green-light);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.outcome-card h3 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-heading), sans-serif;
+  font-size: 17px;
+  font-weight: 550;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+}
+
+.outcome-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+/* Brand experience enhancements: 3-stage interactive workflow preview */
+.workflow-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--code-bar-line);
+  background: var(--code-bar-surface);
+}
+
+.workflow-step-tab {
+  position: relative;
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.workflow-step-tab:hover {
+  color: var(--ink);
+  background: var(--surface-translucent);
+}
+
+.workflow-step-tab.is-active {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.workflow-step-tab.is-active .workflow-step-num {
+  color: var(--green-light);
+}
+
+.workflow-step-num {
+  color: var(--faint);
+  font-size: 10.5px;
+}
+
+.workflow-step-tab:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+@keyframes workflow-panel-enter {
+  from {
+    opacity: 0.4;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.workflow-panel {
+  animation: workflow-panel-enter 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Brand experience enhancements: accessible grouped FAQ accordion */
+.faq-grouped {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.65fr) minmax(0, 1.35fr);
+  gap: clamp(40px, 7vw, 100px);
+  align-items: start;
+}
+
+.faq-group-stack {
+  display: grid;
+  gap: 32px;
+}
+
+.faq-group-title {
+  margin: 0 0 10px;
+  color: var(--green-light);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.faq-accordion-item {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-trigger {
+  display: flex;
+  width: 100%;
+  min-height: 54px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.4;
+  text-align: left;
+  transition: color 160ms ease;
+}
+
+.faq-trigger:hover,
+.faq-accordion-item.is-open .faq-trigger {
+  color: var(--ink);
+}
+
+.faq-trigger:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.faq-chevron {
+  flex: 0 0 auto;
+  color: var(--green-light);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-accordion-item.is-open .faq-chevron {
+  transform: rotate(45deg);
+}
+
+.faq-panel {
+  overflow: hidden;
+}
+
+.faq-panel-inner {
+  padding: 8px 28px 18px 2px;
+}
+
+.faq-panel-inner p {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.72;
+}
+
+@media (max-width: 960px) {
+  .outcomes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .outcome-card:nth-child(n) {
+    grid-column: span 1;
+  }
+
+  .outcome-card:last-child {
+    grid-column: span 2;
+  }
+
+  .faq-grouped {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .outcomes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .outcome-card:nth-child(n) {
+    grid-column: span 1;
+  }
+
+  .workflow-steps {
+    padding: 6px;
+    gap: 2px;
+  }
+
+  .workflow-step-tab {
+    min-height: 36px;
+    padding: 0 6px;
+    font-size: 11px;
+    gap: 4px;
+  }
+
+  .faq-trigger {
+    font-size: 14.5px;
+    padding-block: 15px;
+  }
+
+  .faq-panel-inner {
+    padding-right: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workflow-panel {
+    animation: none;
+  }
+
+  .faq-chevron {
+    transition: none;
+  }
+}

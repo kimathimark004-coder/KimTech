@@ -60,3 +60,36 @@ test("query-param allowlist accepts real services and plans and blocks spoof tex
 test("contact body byte cap constant is positive and reasonable", () => {
   assert.equal(MAX_CONTACT_BODY_BYTES, 20_000);
 });
+
+import { faqGroups, getFaqGroups } from "../data/faq";
+import { businessOutcomes } from "../data/outcomes";
+import { workflowStages } from "../src/components/workflow-preview";
+
+test("faqGroups contain all four expected categories with unique ids and honest answers", () => {
+  assert.deepEqual(
+    faqGroups.map((g) => g.id),
+    ["working", "web", "pricing", "automation"],
+  );
+  const allIds = faqGroups.flatMap((g) => g.items.map((i) => i.id));
+  assert.equal(new Set(allIds).size, allIds.length);
+  for (const item of faqGroups.flatMap((g) => g.items)) {
+    assert.ok(item.question.length > 10);
+    assert.ok(item.answer.length > 25);
+  }
+  assert.equal(getFaqGroups(["working", "web"]).length, 2);
+});
+
+test("businessOutcomes are concise and avoid unsupported percentage or guarantee claims", () => {
+  assert.equal(businessOutcomes.length, 5);
+  for (const outcome of businessOutcomes) {
+    assert.doesNotMatch(outcome.description, /\d+%|guarantee|double your/i);
+  }
+});
+
+test("workflowStages cover challenge, engineering, and progress", () => {
+  assert.equal(workflowStages.length, 3);
+  assert.deepEqual(
+    workflowStages.map((s) => s.id),
+    ["challenge", "engineering", "progress"],
+  );
+});
