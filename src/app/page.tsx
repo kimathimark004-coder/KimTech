@@ -4,7 +4,6 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  Check,
   Clock3,
   Code2,
   MapPin,
@@ -13,6 +12,8 @@ import {
 import { ContactForm } from "@/components/contact-form";
 import { FaqList } from "@/components/faq-list";
 import { Logo } from "@/components/logo";
+import { WorkflowPreview } from "@/components/workflow-preview";
+import { businessOutcomes, businessOutcomesIntro } from "@data/outcomes";
 import { PricingCards } from "@/components/pricing-cards";
 import { ProjectGrid } from "@/components/project-grid";
 import { SectionHeading } from "@/components/section-heading";
@@ -117,77 +118,7 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div
-            className="hero-visual"
-            aria-label="Illustrative code preview of a business workflow"
-          >
-            <div className="code-window">
-              <div className="code-window-bar">
-                <span className="window-lights" aria-hidden="true">
-                  <i />
-                  <i />
-                  <i />
-                </span>
-                <span className="window-label">growth-system.ts</span>
-                <span className="window-state">
-                  <span className="status-dot" aria-hidden="true" /> ready
-                </span>
-              </div>
-              <div className="code-body">
-                <div className="code-line">
-                  <span className="line-number">01</span>
-                  <span>
-                    <b>const</b> business = <em>new</em> Business();
-                  </span>
-                </div>
-                <div className="code-line">
-                  <span className="line-number">02</span>
-                  <span className="code-muted">{"// find the right next step"}</span>
-                </div>
-                <div className="code-line">
-                  <span className="line-number">03</span>
-                  <span>business.define({`{`}</span>
-                </div>
-                <div className="code-line code-indent">
-                  <span className="line-number">04</span>
-                  <span>
-                    <i>goal</i>: <strong>&quot;grow with clarity&quot;</strong>,
-                  </span>
-                </div>
-                <div className="code-line code-indent">
-                  <span className="line-number">05</span>
-                  <span>
-                    <i>systems</i>: [<strong>&quot;web&quot;</strong>,{" "}
-                    <strong>&quot;automation&quot;</strong>],
-                  </span>
-                </div>
-                <div className="code-line">
-                  <span className="line-number">06</span>
-                  <span>{`});`}</span>
-                </div>
-                <div className="code-line">
-                  <span className="line-number">07</span>
-                  <span>
-                    <b>await</b> business.build();
-                  </span>
-                </div>
-                <div className="code-result">
-                  <span className="result-check">
-                    <Check size={14} aria-hidden="true" />
-                  </span>
-                  <span>Made for people, ready to grow.</span>
-                </div>
-              </div>
-              <div className="code-window-caption">
-                <span>Illustrative workflow preview</span>
-                <span>KimTech / Nairobi</span>
-              </div>
-            </div>
-            <div className="orbit-note orbit-note-top">Built around your goals</div>
-            <div className="orbit-note orbit-note-bottom">
-              Practical systems, not noise
-            </div>
-          </div>
+          <WorkflowPreview />
         </Container>
         <a className="hero-scroll" href="#services">
           <span>Explore the work</span>
@@ -216,7 +147,28 @@ export default async function HomePage() {
         <span className="sr-only">{technologyMarquee.join(", ")}</span>
       </section>
 
-      <section className="section-block" id="services">
+      <section className="section-block outcomes-section" id="outcomes">
+        <div className="container">
+          <div className="outcomes-header">
+            <p className="hero-eyebrow">{businessOutcomesIntro.eyebrow}</p>
+            <h2>{businessOutcomesIntro.title}</h2>
+            <p>{businessOutcomesIntro.description}</p>
+          </div>
+          <div className="outcomes-grid">
+            {businessOutcomes.map((outcome) => (
+              <article className="outcome-card" key={outcome.number}>
+                <span className="outcome-number" aria-hidden="true">
+                  {outcome.number}
+                </span>
+                <h3>{outcome.title}</h3>
+                <p>{outcome.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section-block section-tinted" id="services">
         <div className="container">
           <div className="section-intro-row">
             <SectionHeading
@@ -250,7 +202,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="section-block section-tinted" id="projects">
+      <section className="section-block" id="projects">
         <div className="container">
           <div className="section-intro-row">
             <SectionHeading

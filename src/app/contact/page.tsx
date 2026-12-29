@@ -9,6 +9,26 @@ export const metadata: Metadata = {
   title: "Start a project",
   description:
     "Tell Kim about your website, automation, or digital product idea. Based in Nairobi and available for remote projects.",
+  openGraph: {
+    title: `Start a project | ${site.name}`,
+    description:
+      "Share your goals through the project brief form or start a quick conversation on WhatsApp.",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `${site.name} — I build systems that grow businesses.`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image"],
+    title: `Start a project | ${site.name}`,
+    description:
+      "Share your goals through the project brief form or start a quick conversation on WhatsApp.",
+  },
 };
 
 type ContactPageProps = {
