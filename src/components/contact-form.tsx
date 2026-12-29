@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { ArrowRight, LoaderCircle } from "lucide-react";
-import { contactSchema } from "@/lib/contact-schema";
+import { contactFieldsSchema, type ContactFormValues } from "@/lib/contact-schema";
 import { Button } from "@/components/ui";
 
 type FormStatus =
@@ -11,7 +11,7 @@ type FormStatus =
   | { kind: "success"; message: string }
   | { kind: "error"; message: string };
 
-const emptyValues = {
+const emptyValues: ContactFormValues = {
   name: "",
   business: "",
   email: "",
@@ -21,7 +21,7 @@ const emptyValues = {
 };
 
 export function ContactForm({ initialMessage = "" }: { initialMessage?: string }) {
-  const [values, setValues] = useState({
+  const [values, setValues] = useState<ContactFormValues>({
     ...emptyValues,
     message: initialMessage,
   });
@@ -34,11 +34,14 @@ export function ContactForm({ initialMessage = "" }: { initialMessage?: string }
     event.preventDefault();
     setStatus({ kind: "idle", message: "" });
 
-    const parsed = contactSchema.safeParse(values);
+    const { website, ...fields } = values;
+    const parsed = contactFieldsSchema.safeParse(fields);
     if (!parsed.success) {
       setStatus({
         kind: "error",
-        message: parsed.error.issues[0]?.message ?? "Check the form and try again.",
+        message:
+          parsed.error.issues[0]?.message ??
+          "Please review your details and try again.",
       });
       return;
     }
@@ -49,12 +52,21 @@ export function ContactForm({ initialMessage = "" }: { initialMessage?: string }
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(parsed.data),
+        body: JSON.stringify({ ...parsed.data, website }),
       });
-      const result = (await response.json()) as { message?: string };
+
+      let result: { message?: string } = {};
+      try {
+        result = (await response.json()) as { message?: string };
+      } catch {
+        result = {};
+      }
 
       if (!response.ok) {
-        throw new Error(result.message || "Your message could not be sent.");
+        throw new Error(
+          result.message ||
+            "Your message could not be sent right now. Please try WhatsApp instead.",
+        );
       }
 
       setValues(emptyValues);
@@ -73,7 +85,7 @@ export function ContactForm({ initialMessage = "" }: { initialMessage?: string }
     }
   }
 
-  function updateField(field: keyof typeof emptyValues, value: string) {
+  function updateField(field: keyof ContactFormValues, value: string) {
     setValues((current) => ({ ...current, [field]: value }));
   }
 
@@ -90,12 +102,12 @@ export function ContactForm({ initialMessage = "" }: { initialMessage?: string }
             maxLength={100}
             value={values.name}
             onChange={(event) => updateField("name", event.target.value)}
-            placeholder="e.g. Kim"
+            placeholder="Your full name"
           />
         </label>
         <label className="form-field">
           <span>
-            Business name <em>Optional</em>
+            Business or organization <em>(optional)</em>
           </span>
           <input
             autoComplete="organization"
@@ -103,9 +115,11 @@ export function ContactForm({ initialMessage = "" }: { initialMessage?: string }
             maxLength={120}
             value={values.business}
             onChange={(event) => updateField("business", event.target.value)}
-            placeholder="Your company or idea"
+            placeholder="Company or project name"
           />
         </label>
+      </div>
+      <div className="form-grid">
         <label className="form-field">
           <span>Email address</span>
           <input
@@ -116,12 +130,12 @@ export function ContactForm({ initialMessage = "" }: { initialMessage?: string }
             maxLength={254}
             value={values.email}
             onChange={(event) => updateField("email", event.target.value)}
-            placeholder="you@company.com"
+            placeholder="you@example.com"
           />
         </label>
         <label className="form-field">
           <span>
-            Phone number <em>Optional</em>
+            Phone / WhatsApp <em>(optional)</em>
           </span>
           <input
             autoComplete="tel"

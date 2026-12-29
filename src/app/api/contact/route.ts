@@ -3,7 +3,11 @@ import { headers } from "next/headers";
 import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
 import { Resend } from "resend";
-import { contactSchema } from "@/lib/contact-schema";
+import {
+  contactFieldsSchema,
+  isHoneypotTriggered,
+  MAX_CONTACT_BODY_BYTES,
+} from "@/lib/contact-schema";
 
 export const runtime = "nodejs";
 
@@ -20,18 +24,32 @@ function escapeHtml(value: string) {
   });
 }
 
+function getClientIp(requestHeaders: Headers): string {
+  const candidates = [
+    requestHeaders.get("x-vercel-forwarded-for"),
+    requestHeaders.get("cf-connecting-ip"),
+    requestHeaders.get("x-real-ip"),
+    requestHeaders.get("x-forwarded-for"),
+  ];
+  for (const candidate of candidates) {
+    const ip = candidate?.split(",")[0]?.trim();
+    if (ip) return ip;
+  }
+  return "unknown";
+}
+
 export async function POST(request: NextRequest) {
-  const contentLength = Number(request.headers.get("content-length") ?? 0);
-  if (contentLength > 20_000) {
+  const declaredLength = Number(request.headers.get("content-length") ?? 0);
+  if (Number.isFinite(declaredLength) && declaredLength > MAX_CONTACT_BODY_BYTES) {
     return NextResponse.json(
       { message: "That message is too large. Please shorten it and try again." },
       { status: 413 },
     );
   }
 
-  let body: unknown;
+  let rawBody: string;
   try {
-    body = await request.json();
+    rawBody = await request.text();
   } catch {
     return NextResponse.json(
       {
@@ -41,19 +59,32 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  if (
-    typeof body === "object" &&
-    body !== null &&
-    "website" in body &&
-    typeof body.website === "string" &&
-    body.website.length > 0
-  ) {
+  if (Buffer.byteLength(rawBody, "utf8") > MAX_CONTACT_BODY_BYTES) {
+    return NextResponse.json(
+      { message: "That message is too large. Please shorten it and try again." },
+      { status: 413 },
+    );
+  }
+
+  let body: unknown;
+  try {
+    body = JSON.parse(rawBody);
+  } catch {
+    return NextResponse.json(
+      {
+        message: "We couldn’t read that request. Please check the form and try again.",
+      },
+      { status: 400 },
+    );
+  }
+
+  if (isHoneypotTriggered(body)) {
     return NextResponse.json({
       message: "Thanks — your message is on its way.",
     });
   }
 
-  const parsed = contactSchema.safeParse(body);
+  const parsed = contactFieldsSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
       {
@@ -83,23 +114,22 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         message:
-          "The project brief form isn’t connected yet. Please start a conversation on WhatsApp instead.",
+          "The project brief form isn’t connected yet. Your message was not sent — please reach out on WhatsApp or email directly instead.",
       },
       { status: 503 },
     );
   }
 
   const requestHeaders = await headers();
-  const clientIp =
-    requestHeaders.get("x-real-ip") ??
-    requestHeaders.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-    "unknown";
+  const clientIp = getClientIp(requestHeaders);
+
   const redis = Redis.fromEnv();
   const limiter = new Ratelimit({
     redis,
     limiter: Ratelimit.slidingWindow(5, "10 m"),
     prefix: "kimtech:contact",
   });
+
   let limit: Awaited<ReturnType<typeof limiter.limit>>;
   try {
     limit = await limiter.limit(clientIp);
@@ -108,7 +138,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         message:
-          "The project brief form is temporarily unavailable. Please try WhatsApp instead.",
+          "The project brief form is temporarily unavailable. Your message was not sent — please try WhatsApp or email instead.",
       },
       { status: 503 },
     );
@@ -133,6 +163,7 @@ export async function POST(request: NextRequest) {
 
   const { name, business, email, phone, message } = parsed.data;
   const resend = new Resend(RESEND_API_KEY);
+
   const safeName = escapeHtml(name);
   const safeBusiness = escapeHtml(business || "Not provided");
   const safeEmail = escapeHtml(email);
@@ -161,7 +192,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           message:
-            "The message couldn’t be delivered right now. Please try WhatsApp instead.",
+            "The message couldn’t be delivered right now. Please try WhatsApp or email directly instead.",
         },
         { status: 502 },
       );
@@ -175,7 +206,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         message:
-          "The message couldn’t be delivered right now. Please try WhatsApp instead.",
+          "The message couldn’t be delivered right now. Please try WhatsApp or email directly instead.",
       },
       { status: 502 },
     );

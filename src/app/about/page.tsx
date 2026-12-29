@@ -1,18 +1,36 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { ArrowDownToLine, ArrowRight, MapPin } from "lucide-react";
+import { Logo } from "@/components/logo";
 import { site } from "@data/site";
 
 export const metadata: Metadata = {
   title: "About Kim",
   description:
-    "Learn about KimTech, Kim's practical approach to building websites and systems for businesses in Nairobi and beyond.",
+    "Learn about KimTech, Kim’s practical approach to building websites and systems for businesses in Nairobi and beyond.",
 };
+
+function findPortraitPath(): string | null {
+  const candidates = [
+    "kim-portrait.webp",
+    "kim-portrait.jpg",
+    "kim-portrait.jpeg",
+    "kim-portrait.png",
+  ];
+  for (const filename of candidates) {
+    if (existsSync(path.join(process.cwd(), "public", filename))) {
+      return `/${filename}`;
+    }
+  }
+  return null;
+}
 
 export default function AboutPage() {
   const resumeAvailable = existsSync(path.join(process.cwd(), "public", "kim-cv.pdf"));
+  const portraitSrc = findPortraitPath();
 
   return (
     <div className="page-shell">
@@ -26,18 +44,36 @@ export default function AboutPage() {
           </p>
         </div>
       </section>
+
       <section className="section-block">
         <div className="container about-page-layout">
-          <div
-            className="about-visual about-visual-large"
-            aria-label="KimTech portrait placeholder"
+          <figure
+            className={`about-visual about-visual-large${portraitSrc ? " has-portrait" : " is-brand-frame"}`}
           >
-            <div className="about-initial">K</div>
-            <div className="about-visual-caption">
+            {portraitSrc ? (
+              <Image
+                src={portraitSrc}
+                alt="Portrait of Kim, founder of KimTech"
+                fill
+                priority
+                sizes="(max-width: 820px) 100vw, 420px"
+                className="about-portrait-image"
+              />
+            ) : (
+              <div className="about-brand-stage" aria-hidden="true">
+                <div className="about-brand-grid" />
+                <div className="about-brand-mark-wrap">
+                  <Logo variant="mark-only" className="about-brand-mark" />
+                  <span className="about-brand-label">KimTech · Studio</span>
+                </div>
+              </div>
+            )}
+            <figcaption className="about-visual-caption">
               <MapPin size={15} aria-hidden="true" />
-              {site.location} · Remote-friendly
-            </div>
-          </div>
+              <span>Kim · {site.location} · Remote-friendly</span>
+            </figcaption>
+          </figure>
+
           <div className="about-page-copy">
             <h2>Practical technology, built with care.</h2>
             <p>
